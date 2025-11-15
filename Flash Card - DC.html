@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title> CAET Flash Cards – Standalone </title>
+  <title>Cessna 150 Electrical Systems Flash Cards</title>
   <style>
     :root{
       --bg: #f8fafc; /* slate-50 */
@@ -90,7 +90,7 @@
         <svg class="sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
           <path d="M12 2l1.9 4.6L18 8l-4.1 1.4L12 14l-1.9-4.6L6 8l4.1-1.4L12 2z"/>
         </svg>
-        AEA Interactive Glossary
+        Cessna 150 Electrical Systems
       </h1>
       <div class="deck-switch" id="deckSwitch">
         <button class="chip active" data-deck="all">All</button>
@@ -146,216 +146,280 @@
 (function(){
   // ---------- Data (embedded directly – no document.write) ----------
   const FIXED_CARDS = [
-  
+
+  // === BASIC ELECTRICAL SYSTEM ===
   {
-    "term": "Voltage (V)",
-    "definition": "The electrical pressure or potential difference that causes electrons to flow, often symbolized as E (electromotive force) or V, and is measured in Volts (V) [4-6]. In aircraft, standard DC voltages are typically 14V or 28V [3, 4, 7, 8].",
-    "analogy": "The height of a waterfall or the water pressure in a hose [4-6, 9].",
-    "unit": "Volt (V)",
-    "tags": "DC 101|fundamentals|measurement"
+    "term": "Cessna 150 Electrical System Voltage",
+    "definition": "The Cessna 150 uses a 14-volt DC electrical system. The battery nominal voltage is 12 volts, but the alternator charges at approximately 14 volts.",
+    "analogy": "Similar to a car's 12V system, but aviation-specific components.",
+    "unit": "14V DC System",
+    "tags": "basic system|voltage|fundamentals"
   },
   {
-    "term": "Current (I)",
-    "definition": "The flow rate of electrons (electrical charge) through a conductor, measured in Amperes (A) [7, 9-11]. Controlling current is essential for safe avionics operation [12].",
-    "analogy": "The flow rate or amount of water moving through a pipe or hose [9, 10, 13].",
-    "unit": "Ampere (A)",
-    "tags": "DC 101|fundamentals|measurement"
+    "term": "Master Switch",
+    "definition": "The master switch controls power to the entire aircraft electrical system. It typically has two positions: BAT (battery only) and ALT (alternator + battery). Turning it ON connects the battery to the bus.",
+    "analogy": "Like the main breaker in your house - controls all downstream power.",
+    "unit": "System Control",
+    "tags": "basic system|switches|safety"
   },
   {
-    "term": "Resistance (R)",
-    "definition": "The opposition or 'friction' to electron flow through a material, measured in Ohms ($\\Omega$) [9, 13-15]. Resistance is used to control current and protect sensitive avionics components [12, 16].",
-    "analogy": "Rocks in a riverbed that impede water flow, or the diameter of a hose (smaller hose = higher resistance) [9, 13, 14].",
-    "unit": "Ohm ($\\Omega$)",
-    "tags": "DC 101|fundamentals|measurement"
+    "term": "Battery Location",
+    "definition": "In the Cessna 150, the battery is typically located in the engine compartment, forward of the firewall. It's a 12-volt lead-acid battery, usually 25-35 amp-hours capacity.",
+    "analogy": "Like a car battery, but aviation-certified.",
+    "unit": "Power Source",
+    "tags": "basic system|battery|components"
+  },
+
+  // === ALTERNATOR ===
+  {
+    "term": "Alternator Function",
+    "definition": "The alternator converts mechanical energy from the engine into electrical energy to power the aircraft systems and recharge the battery. In the Cessna 150, it's typically a 60-amp belt-driven alternator.",
+    "analogy": "Like a generator on a bicycle - engine rotation creates electricity.",
+    "unit": "Power Generation",
+    "tags": "alternator|power|components"
   },
   {
-    "term": "Ohm’s Law (V=I×R)",
-    "definition": "The fundamental mathematical relationship describing voltage, current, and resistance: Voltage equals Current multiplied by Resistance (V = I × R) [2, 10, 12, 17, 18]. This is the most important tool for troubleshooting electrical issues [12, 19].",
-    "analogy": "The backbone of every electrical problem solved in a small aircraft [19].",
-    "unit": "DC 102 (Formula)",
-    "tags": "formula|troubleshooting"
+    "term": "Alternator Belt",
+    "definition": "The alternator is driven by a belt connected to the engine. During preflight, the belt should be checked for proper tension (1/2 inch deflection), cracks, fraying, or oil contamination.",
+    "analogy": "Like a fan belt in a car engine.",
+    "unit": "Drive System",
+    "tags": "alternator|maintenance|preflight"
   },
   {
-    "term": "Ohm’s Law Triangle",
-    "definition": "A visual memory aid used by technicians where V is placed at the top, and I and R are at the base; covering the desired variable reveals the correct formula [20, 21].",
-    "analogy": "A fast, foolproof method to recall the three core electrical relationships [20].",
-    "unit": "DC 102 (Tool)",
-    "tags": "formula|tool"
+    "term": "Alternator Warning Light",
+    "definition": "An amber or red light on the panel that illuminates when alternator output is low or has failed. When illuminated, the battery is the only power source and will eventually deplete.",
+    "analogy": "Like a check engine light for your electrical system.",
+    "unit": "Indication",
+    "tags": "alternator|warning|troubleshooting"
   },
   {
-    "term": "Ohm's Law (Current Formula)",
-    "definition": "A derived formula stating that Current equals Voltage divided by Resistance (I = V $\\div$ R) [10, 17, 22]. This is used to calculate the electrical load to select proper circuit protection [23].",
-    "analogy": "Finding the flow rate when you know the pressure and the size of the restriction [17].",
-    "unit": "DC 102 (Formula)",
-    "tags": "formula|troubleshooting"
+    "term": "Ammeter Reading",
+    "definition": "The ammeter shows the charging (+) or discharging (-) rate of the battery in amps. A positive reading means the alternator is charging the battery. A negative reading means the battery is depleting.",
+    "analogy": "Like a fuel flow gauge, but for electrical current.",
+    "unit": "Indication",
+    "tags": "alternator|ammeter|instruments"
+  },
+
+  // === VOLTAGE REGULATOR ===
+  {
+    "term": "Voltage Regulator Function",
+    "definition": "The voltage regulator controls the alternator output to maintain approximately 14 volts, preventing overcharging of the battery and protecting electrical components from overvoltage.",
+    "analogy": "Like a pressure regulator on a propane tank - keeps output steady.",
+    "unit": "Regulation",
+    "tags": "voltage regulator|regulation|safety"
   },
   {
-    "term": "Ohm's Law (Resistance Formula)",
-    "definition": "A derived formula stating that Resistance equals Voltage divided by Current (R = V $\\div$ I) [14, 17, 22]. This is used to determine the resistance of components like light bulbs or heating elements [14, 20].",
-    "analogy": "Finding the size of the obstruction when you know the pressure and the flow rate [17].",
-    "unit": "DC 102 (Formula)",
-    "tags": "formula|troubleshooting"
+    "term": "Overvoltage Protection",
+    "definition": "If the voltage regulator fails, voltage can exceed 16-17 volts, which can damage avionics, burn out light bulbs, and boil the battery. Some systems have an overvoltage relay that disconnects the alternator if voltage exceeds limits.",
+    "analogy": "Like a pressure relief valve preventing damage from too much pressure.",
+    "unit": "Protection",
+    "tags": "voltage regulator|overvoltage|safety"
   },
   {
-    "term": "Electrical Power (P)",
-    "definition": "The rate of doing work or consuming energy in a circuit, calculated primarily using P = V $\\times$ I [24-27]. Power calculations are critical for proper wire sizing and circuit breaker selection [2, 25, 28, 29].",
-    "analogy": "The volume or amount of work being produced, or the energy consumed by a device [24, 30, 31].",
-    "unit": "Watt (W)",
-    "tags": "DC 102|calculations|safety"
+    "term": "Voltage Regulator Location",
+    "definition": "In the Cessna 150, the voltage regulator is usually mounted on the firewall or near the alternator. It's typically a solid-state electronic unit (no moving parts).",
+    "analogy": "Small black box that controls the 'throttle' of electrical output.",
+    "unit": "Component Location",
+    "tags": "voltage regulator|location|components"
   },
   {
-    "term": "Watt's Law (Derived)",
-    "definition": "Alternative formulas derived from Ohm's Law and Power, such as P = I² $\\times$ R and P = V² $\\div$ R, useful when current or voltage measurements are difficult to obtain [25, 26, 32, 33].",
-    "analogy": "Alternative routes to calculate the work being done if you can't measure all the basic variables [32].",
-    "unit": "DC 102 (Formula)",
-    "tags": "formula|calculations"
+    "term": "Voltmeter Reading",
+    "definition": "A voltmeter on the panel shows bus voltage. Normal reading is 13.8-14.2 volts with alternator operating. Below 12.5V indicates alternator failure or electrical load exceeding alternator capacity.",
+    "analogy": "Like a fuel pressure gauge - tells you if the system is healthy.",
+    "unit": "Indication",
+    "tags": "voltage regulator|voltmeter|instruments"
+  },
+
+  // === BUS BARS ===
+  {
+    "term": "Bus Bar Definition",
+    "definition": "A bus bar is a metal strip or bar that serves as a common distribution point for electrical power. Multiple circuits connect to it, receiving power from a central source (battery or alternator).",
+    "analogy": "Like a power strip or distribution manifold - one input, many outputs.",
+    "unit": "Distribution",
+    "tags": "bus bars|distribution|wiring"
   },
   {
-    "term": "Conductor",
-    "definition": "Materials, typically metals like copper or aluminum, that allow electricity to flow easily because they have many free valence electrons and low resistance [14, 15, 34, 35].",
-    "analogy": "A clear, wide highway for the smooth flow of electrical current [34].",
-    "unit": "DC 101 (Material)",
-    "tags": "fundamentals|materials"
+    "term": "Main Bus (Primary Bus)",
+    "definition": "The main bus receives power from both the battery and alternator when the master switch is ON. Most aircraft systems connect to the main bus through individual circuit breakers.",
+    "analogy": "The main distribution center for all electrical power in the aircraft.",
+    "unit": "Primary Distribution",
+    "tags": "bus bars|main bus|power"
   },
   {
-    "term": "Insulator",
-    "definition": "Materials, such as rubber or plastic, that block or highly resist the flow of electricity, used in avionics for wire jackets and safety barriers [14, 34, 36].",
-    "analogy": "A physical barrier or safety fence confining the electrical current to its intended path [34, 37].",
-    "unit": "DC 101 (Material)",
-    "tags": "fundamentals|materials"
+    "term": "Avionics Bus",
+    "definition": "A separate bus specifically for avionics equipment (radios, nav instruments). It's often protected by its own master switch to prevent voltage spikes during engine start from damaging sensitive electronics.",
+    "analogy": "A protected branch circuit for delicate equipment.",
+    "unit": "Protected Distribution",
+    "tags": "bus bars|avionics|protection"
   },
   {
-    "term": "Semiconductor",
-    "definition": "Materials, like silicon, with electrical properties between conductors and insulators, used in modern solid-state electronics like transistors and diodes where conductivity can be controlled [14, 34, 37, 38].",
-    "analogy": "The basis of all modern electronic components that can act as a controlled switch [34].",
-    "unit": "DC 101 (Material)",
-    "tags": "fundamentals|materials|devices"
+    "term": "Essential Bus",
+    "definition": "Some aircraft have an essential bus that powers critical equipment and can be switched to battery power only in emergency situations. Not standard on early Cessna 150s.",
+    "analogy": "Emergency power for critical systems only.",
+    "unit": "Emergency Power",
+    "tags": "bus bars|essential|emergency"
   },
   {
-    "term": "Electron",
-    "definition": "Tiny negatively charged particles orbiting the atom's nucleus [39, 40]. The directed movement of valence electrons from atom to atom creates electrical current [41, 42].",
-    "analogy": "The moving charge carriers that make up electricity [41].",
-    "unit": "DC 101 (Physics)",
-    "tags": "atomic_theory"
+    "term": "Bus Bar Inspection",
+    "definition": "Bus bars should be inspected for corrosion, loose connections, heat damage (discoloration), and proper torque on terminal screws. Poor connections create heat and voltage drops.",
+    "analogy": "Like checking electrical panel connections in a house.",
+    "unit": "Maintenance",
+    "tags": "bus bars|maintenance|inspection"
+  },
+
+  // === SWITCHES ===
+  {
+    "term": "Master Switch (Split Switch)",
+    "definition": "Many Cessna 150s have a split master switch with BAT and ALT positions. BAT connects battery to bus, ALT connects alternator field. Both must be ON for normal operation.",
+    "analogy": "Two switches in one - controls both power sources.",
+    "unit": "Control Switch",
+    "tags": "switches|master|operation"
   },
   {
-    "term": "Proton",
-    "definition": "Positively charged particle located within the nucleus of an atom [39, 40]. Protons contribute to the mass and stability of the atom [42].",
-    "analogy": "A fundamental positive charge at the core of matter [39].",
-    "unit": "DC 101 (Physics)",
-    "tags": "atomic_theory"
+    "term": "Avionics Master Switch",
+    "definition": "A switch that controls power to the avionics bus. Should be turned OFF before starting engine and before using external power to protect sensitive avionics from voltage spikes.",
+    "analogy": "A protective shutoff for expensive radios and instruments.",
+    "unit": "Protection Switch",
+    "tags": "switches|avionics|protection"
   },
   {
-    "term": "Series Circuit",
-    "definition": "A configuration where components are connected end-to-end in a single, unbroken path [2, 43-46]. The same current flows through all components [43, 44, 46-48].",
-    "analogy": "A single chain of components; one failure stops the entire circuit [43, 46, 49].",
-    "unit": "DC 103 (Circuit Type)",
-    "tags": "circuit_type"
+    "term": "Navigation Light Switch",
+    "definition": "Controls the position lights (red-left, green-right, white-tail). Required for night flight. Usually a simple ON/OFF toggle switch.",
+    "analogy": "Like headlight switch in a car.",
+    "unit": "Light Control",
+    "tags": "switches|lighting|navigation"
   },
   {
-    "term": "Parallel Circuit",
-    "definition": "A configuration where components are connected across common voltage points, offering multiple independent current paths [2, 50-53]. The voltage is the same across all branches [53-56].",
-    "analogy": "Modern household wiring or aircraft distribution where turning off one device doesn't affect others [54, 57, 58].",
-    "unit": "DC 103 (Circuit Type)",
-    "tags": "circuit_type"
+    "term": "Landing Light Switch",
+    "definition": "Controls the landing light (high-intensity white light in wing or cowl). Usually only used during takeoff and landing to conserve electrical power and bulb life.",
+    "analogy": "High-beam headlight for landing.",
+    "unit": "Light Control",
+    "tags": "switches|lighting|landing"
   },
   {
-    "term": "Complex Circuit",
-    "definition": "A combination of both series and parallel elements, common in avionics installations where safety and independent operation are required [2, 53-55].",
-    "analogy": "Wiring the power wire on multiple components in parallel, which then runs in series to a circuit breaker [54].",
-    "unit": "DC 103 (Circuit Type)",
-    "tags": "circuit_type"
+    "term": "Switch Contact Resistance",
+    "definition": "Over time, switches can develop high contact resistance from corrosion or carbon buildup, causing heat, voltage drops, and unreliable operation. Switches should be exercised regularly.",
+    "analogy": "Like a sticky light switch that needs cleaning.",
+    "unit": "Maintenance Issue",
+    "tags": "switches|troubleshooting|resistance"
+  },
+
+  // === CIRCUIT BREAKERS ===
+  {
+    "term": "Circuit Breaker Function",
+    "definition": "A circuit breaker protects wiring and components from overcurrent by automatically opening (popping out) when current exceeds its rated capacity. It can be manually reset after the fault is corrected.",
+    "analogy": "Automatic fuse that resets - protects wires from overheating and fire.",
+    "unit": "Protection Device",
+    "tags": "circuit breakers|protection|safety"
   },
   {
-    "term": "Kirchhoff's Voltage Law (KVL)",
-    "definition": "States that the sum of all voltage drops around any closed loop in a circuit must equal the total supply voltage (or sum to zero) [2, 43, 59-61]. Essential for ensuring components receive correct voltage [62].",
-    "analogy": "The source voltage must be entirely consumed by the components in the loop [63].",
-    "unit": "DC 103 (Law)",
-    "tags": "law|series|troubleshooting"
+    "term": "Push-to-Reset Circuit Breaker",
+    "definition": "Standard aviation circuit breakers are push-to-reset type (klixon type). When tripped, they pop out slightly. After fault is cleared, push back in to reset. Never hold in a popped breaker.",
+    "analogy": "Self-protecting switch that says 'there's a problem here.'",
+    "unit": "Breaker Type",
+    "tags": "circuit breakers|reset|operation"
   },
   {
-    "term": "Kirchhoff's Current Law (KCL)",
-    "definition": "States that the total current entering a junction must equal the total current leaving the junction [2, 54, 64-66]. This ensures current is properly distributed across all parallel branches [67].",
-    "analogy": "A rule ensuring no current is lost or created at a junction point where wires meet [67].",
-    "unit": "DC 103 (Law)",
-    "tags": "law|parallel|troubleshooting"
+    "term": "Circuit Breaker Ratings",
+    "definition": "Each breaker is rated in amps (5A, 10A, 15A, etc.) based on the maximum safe current for the protected circuit. The breaker rating must match the wire size and connected load.",
+    "analogy": "Like a water pipe size - bigger breaker for higher current loads.",
+    "unit": "Current Rating",
+    "tags": "circuit breakers|rating|sizing"
   },
   {
-    "term": "Series Resistance Formula",
-    "definition": "Total resistance in a series circuit is the sum of all individual resistances: R_total = R₁ + R₂ + R₃ + ... [43, 49, 51, 68]. Adding components increases the total resistance [49, 68].",
-    "analogy": "Total friction is the sum of every rough spot the current encounters in its single path [68].",
-    "unit": "DC 103 (Formula)",
-    "tags": "formula|series"
+    "term": "Tripped Circuit Breaker Indications",
+    "definition": "A tripped breaker will pop out about 1/8 inch, cutting power to that circuit. The associated equipment will stop working. Never repeatedly reset a breaker that keeps tripping - this indicates a fault.",
+    "analogy": "Warning flag that says 'fix the problem, don't force me.'",
+    "unit": "Indication",
+    "tags": "circuit breakers|troubleshooting|fault"
   },
   {
-    "term": "Parallel Resistance Formula",
-    "definition": "Total resistance is the reciprocal of the sum of the individual reciprocals: 1/R_total = 1/R₁ + 1/R₂ + ... [54, 55, 69, 70]. The total resistance is always less than the smallest individual resistor [54, 69, 71].",
-    "analogy": "Adding multiple paths makes it easier for the current to flow, reducing the overall resistance [69].",
-    "unit": "DC 103 (Formula)",
-    "tags": "formula|parallel"
+    "term": "Circuit Breaker Panel Location",
+    "definition": "In the Cessna 150, circuit breakers are typically located on the lower left panel within easy reach of the pilot. Each breaker is labeled with its circuit name (NAV LT, RADIO, etc.).",
+    "analogy": "Electrical control center within easy reach.",
+    "unit": "Panel Layout",
+    "tags": "circuit breakers|location|panel"
+  },
+
+  // === LIGHTING SYSTEM ===
+  {
+    "term": "Position Lights (Navigation Lights)",
+    "definition": "Red light on left wingtip, green on right wingtip, white on tail. Required for night VFR flight. Helps other aircraft determine your direction of flight.",
+    "analogy": "Like ship navigation lights - shows which way you're heading.",
+    "unit": "External Lighting",
+    "tags": "lighting|position lights|navigation"
   },
   {
-    "term": "Open Circuit",
-    "definition": "A fault caused by a break or disconnection in the current path, resulting in infinite resistance (O.L.) and zero current flow (0 Amps) [2, 72-74].",
-    "analogy": "A dammed river or a broken wire; the current stops completely [72, 75].",
-    "unit": "DC 103 (Fault)",
-    "tags": "fault|troubleshooting"
+    "term": "Landing Light",
+    "definition": "High-intensity white light (typically 100-250 watts) mounted in wing leading edge or nose cowl. Used during takeoff, landing, and when operating below 10,000 feet in certain airspace.",
+    "analogy": "Aircraft headlight for seeing and being seen.",
+    "unit": "External Lighting",
+    "tags": "lighting|landing light|visibility"
   },
   {
-    "term": "Short Circuit",
-    "definition": "A dangerous fault where current takes an unintended low-resistance path, causing excessive current flow that can trip circuit protection or cause fires [2, 73, 76, 77].",
-    "analogy": "Electrons taking the least resistive path, such as through a carelessly dropped metal wrench across battery terminals [76].",
-    "unit": "DC 103 (Fault)",
-    "tags": "fault|safety"
+    "term": "Beacon Light",
+    "definition": "Rotating red beacon on top of vertical stabilizer. Indicates electrical system is on and/or engine is running or about to start. Warning to ground personnel.",
+    "analogy": "Flashing warning light that says 'stay clear - aircraft active.'",
+    "unit": "Warning Light",
+    "tags": "lighting|beacon|safety"
   },
   {
-    "term": "Voltage Drop",
-    "definition": "The reduction in voltage across a component in a circuit as energy is consumed, calculated using Ohm's Law (V = I $\\times$ R) [2, 47, 63]. High-resistance connections (corrosion) cause unwanted voltage drops [28, 78].",
-    "analogy": "The amount of pressure lost as water passes through a small pipe or filter [6, 62].",
-    "unit": "DC 103 (Concept)",
-    "tags": "troubleshooting"
+    "term": "Interior Panel Lighting",
+    "definition": "Red or white instrument panel lights with dimmer control. Red lighting preserves night vision. White provides better visibility but reduces night vision adaptation.",
+    "analogy": "Dashboard lighting that adjusts for day and night.",
+    "unit": "Interior Lighting",
+    "tags": "lighting|panel lights|cockpit"
   },
   {
-    "term": "Multimeter",
-    "definition": "A handheld test instrument essential for avionics technicians used to measure fundamental electrical quantities: voltage, current, and resistance [2, 59, 79].",
-    "analogy": "The primary diagnostic tool, allowing technicians to interpret electrical system health [59, 80].",
-    "unit": "DC 103 (Tool)",
-    "tags": "tool|measurement"
+    "term": "Light Bulb Replacement",
+    "definition": "Most Cessna 150 lights use standard aviation bulbs (14V or 28V rated). When replacing, never touch halogen bulbs with bare fingers (skin oils cause hot spots and premature failure). Use gloves or tissue.",
+    "analogy": "Like replacing headlight bulbs - but aviation-certified.",
+    "unit": "Maintenance",
+    "tags": "lighting|maintenance|bulbs"
   },
   {
-    "term": "Measuring Voltage (Procedure)",
-    "definition": "Voltage is measured by connecting the multimeter probes *across* (in parallel with) the component or circuit being tested [2, 6, 7, 51]. This must be done while the circuit is powered ON [81].",
-    "analogy": "Measuring the pressure difference between the inlet and outlet of a device [7].",
-    "unit": "DC 103 (Procedure)",
-    "tags": "multimeter|procedure"
+    "term": "Strobe Lights",
+    "definition": "High-intensity white flashing lights on wingtips (optional on Cessna 150). Increases visibility to other aircraft. Uses capacitor-discharge system for bright, brief flashes.",
+    "analogy": "Emergency vehicle flashers for the sky.",
+    "unit": "Optional Lighting",
+    "tags": "lighting|strobes|visibility"
+  },
+
+  // === TROUBLESHOOTING ===
+  {
+    "term": "No Electrical Power",
+    "definition": "If no electrical power on master switch ON: Check battery connections, master switch, main battery contactor/solenoid. Use voltmeter to test battery voltage (should be 12+ volts).",
+    "analogy": "Like a car that won't start - check battery first.",
+    "unit": "Troubleshooting",
+    "tags": "troubleshooting|no power|diagnosis"
   },
   {
-    "term": "Measuring Current (Procedure)",
-    "definition": "Current is measured by inserting the multimeter *into* (in series with) the circuit, physically breaking the current path so the flow runs through the meter [2, 13, 51, 82, 83]. This must be done carefully to avoid blowing fuses [2, 84].",
-    "analogy": "Cutting a pipe and routing the entire water flow through a flow meter [83, 84].",
-    "unit": "DC 103 (Procedure)",
-    "tags": "multimeter|procedure"
+    "term": "Alternator Not Charging",
+    "definition": "If alternator warning light illuminates: Check alternator belt, alternator field circuit breaker, voltage regulator, and alternator brushes. Ammeter will show discharge.",
+    "analogy": "Generator failure - running on battery only.",
+    "unit": "Troubleshooting",
+    "tags": "troubleshooting|alternator|charging"
   },
   {
-    "term": "Measuring Resistance (Procedure)",
-    "definition": "Resistance is measured by connecting the multimeter probes across the component, but the circuit power must be completely OFF to prevent damage to the meter and ensure accurate results [17, 51, 85].",
-    "analogy": "Checking the impedance of a wire or component when it is completely isolated [85].",
-    "unit": "DC 103 (Procedure)",
-    "tags": "multimeter|procedure"
+    "term": "Electrical System Load Management",
+    "definition": "If alternator fails, reduce electrical load immediately: Turn off non-essential equipment (lights, radios except one COM), limit flight time, plan for landing. Battery provides 30-45 minutes depending on load.",
+    "analogy": "Emergency power conservation - like rationing fuel.",
+    "unit": "Emergency Procedure",
+    "tags": "emergency|load management|battery"
   },
   {
-    "term": "Electrostatic Discharge (ESD)",
-    "definition": "The rapid transfer of static electrical charge built up on an object [2, 86]. This poses a serious hazard as it can damage sensitive avionics components like microprocessors [2, 76, 87].",
-    "analogy": "The invisible static shock that can 'fry' delicate circuits [88].",
-    "unit": "DC 101 (Safety)",
-    "tags": "safety|maintenance"
+    "term": "Wire Chafing",
+    "definition": "Wire insulation worn through by rubbing against sharp edges or moving parts. Common failure point. Can cause short circuits and electrical fires. Inspect wire bundles during annual inspections.",
+    "analogy": "Like a garden hose rubbing on concrete - eventually wears through.",
+    "unit": "Maintenance Issue",
+    "tags": "troubleshooting|wiring|chafing"
   },
   {
-    "term": "ESD Precautions",
-    "definition": "Safety procedures, such as using grounding straps and anti-static mats, designed to safely discharge built-up static electricity before handling sensitive electronics [2, 89].",
-    "analogy": "Grounding oneself to prevent static discharge from destroying microprocessors [89, 90].",
-    "unit": "DC 101 (Safety)",
-    "tags": "safety|maintenance"
+    "term": "Ammeter Zero Reading",
+    "definition": "Normal when electrical load equals alternator output. If ammeter reads zero with many systems operating, may indicate failed ammeter or shunt. Monitor voltmeter for proper system voltage.",
+    "analogy": "Balanced scale - input equals output.",
+    "unit": "Normal Indication",
+    "tags": "instruments|ammeter|normal"
   }
   ];
 

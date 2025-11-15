@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Jeopardy — Player vs AI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Cessna 150 Electrical Systems Jeopardy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
@@ -422,7 +422,7 @@
 
 <div class="wrap">
   <div class="top">
-    <div class="badge">Electrical Systems Jeopardy — Player vs AI</div>
+    <div class="badge">Cessna 150 Electrical Systems Jeopardy — Player vs AI</div>
     <div class="meta">
       <span class="round-indicator" id="roundIndicator">ROUND 1: JEOPARDY</span>
       <span>Tiles left: <span class="kpi" id="qLeft">15</span></span>
@@ -575,372 +575,372 @@
 const QUESTION_BANK = {
   // ==================== ROUND 1: JEOPARDY ====================
 
-  "DC Concepts": [
+  "Basic Electrical System": [
     {
-      id: "dc-001",
+      id: "basic-001",
       difficulty: 1,
       pointValue: 100,
       timeLimit: 10,
-      question: "This is the unit of measurement for electrical 'pressure' or potential difference.",
-      answers: ["Amperes (Amps)", "Ohms (Ω)", "Volts (V)", "Watts (W)"],
-      correctIndex: 2,
-      explanation: "Voltage (Volts) is the electrical pressure that causes current to flow.",
-      reference: "Fundamentals of DC"
+      question: "The Cessna 150 uses this voltage DC electrical system.",
+      answers: ["12-volt", "14-volt", "24-volt", "28-volt"],
+      correctIndex: 1,
+      explanation: "The Cessna 150 uses a 14-volt DC electrical system, with a 12V battery charged by a 14V alternator.",
+      reference: "Basic Electrical System"
     },
     {
-      id: "dc-002",
+      id: "basic-002",
       difficulty: 2,
       pointValue: 200,
       timeLimit: 12,
-      question: "This is the unit of measurement for the rate of electron flow in a circuit.",
-      answers: ["Amperes (Amps)", "Ohms (Ω)", "Volts (V)", "Watts (W)"],
-      correctIndex: 0,
-      explanation: "Current (Amperes) is the measure of how many electrons flow past a point per second.",
-      reference: "Fundamentals of DC"
+      question: "This switch controls power to the entire Cessna 150 electrical system and usually has BAT and ALT positions.",
+      answers: ["Circuit breaker", "Master switch", "Avionics switch", "Fuel selector"],
+      correctIndex: 1,
+      explanation: "The master switch controls battery and alternator connection to the electrical system.",
+      reference: "Basic Electrical System"
     },
     {
-      id: "dc-003",
+      id: "basic-003",
       difficulty: 3,
       pointValue: 300,
       timeLimit: 14,
-      question: "A material, like rubber or plastic, that strongly opposes the flow of current is called:",
-      answers: ["A conductor", "A semiconductor", "A resistor", "An insulator"],
-      correctIndex: 3,
-      explanation: "Insulators have very high resistance and are used to prevent current from flowing where it is not wanted.",
-      reference: "Conductors vs. Insulators"
+      question: "In the Cessna 150, the battery is typically located in this area of the aircraft.",
+      answers: ["Under the pilot seat", "In the engine compartment", "In the tail cone", "In the baggage area"],
+      correctIndex: 1,
+      explanation: "The battery is located in the engine compartment, forward of the firewall, for easy engine starting.",
+      reference: "Basic Electrical System"
     },
     {
-      id: "dc-004",
+      id: "basic-004",
       difficulty: 3,
       pointValue: 400,
       timeLimit: 15,
-      question: "This is the unit of measurement for the opposition to current flow.",
-      answers: ["Amperes (Amps)", "Ohms (Ω)", "Volts (V)", "Watts (W)"],
-      correctIndex: 1,
-      explanation: "Resistance (Ohms) is the property that opposes the flow of current.",
-      reference: "Fundamentals of DC"
+      question: "This metal strip serves as a common distribution point where multiple electrical circuits receive power.",
+      answers: ["Bus bar", "Circuit breaker", "Terminal strip", "Wire bundle"],
+      correctIndex: 0,
+      explanation: "A bus bar is the main distribution point for electrical power to multiple circuits.",
+      reference: "Bus Bars"
     },
     {
-      id: "dc-005",
+      id: "basic-005",
       difficulty: 4,
       pointValue: 500,
       timeLimit: 18,
-      question: "In 'Direct Current' (DC), the electrons flow in:",
-      answers: ["Two directions, alternating", "One direction only", "A circular, spinning pattern", "High-frequency pulses"],
+      question: "If the alternator fails, the Cessna 150 battery alone can typically power essential systems for this approximate duration.",
+      answers: ["10-15 minutes", "30-45 minutes", "1-2 hours", "3-4 hours"],
       correctIndex: 1,
-      explanation: "Direct Current (DC) is defined by its unidirectional flow, typically from negative to positive.",
-      reference: "AC vs. DC"
+      explanation: "The battery provides 30-45 minutes of power depending on electrical load. Reduce load immediately if alternator fails.",
+      reference: "Emergency Procedures"
     }
   ],
 
-  "Ohm's Law": [
+  "Alternator & Voltage Regulator": [
     {
-      id: "ohm-001",
+      id: "alt-001",
       difficulty: 1,
       pointValue: 100,
       timeLimit: 10,
-      question: "What is the correct formula for Ohm's Law?",
-      answers: ["V = I x R", "R = V x I", "I = V x R", "P = V x I"],
-      correctIndex: 0,
-      explanation: "Ohm's Law states Voltage (V) equals Current (I) multiplied by Resistance (R).",
-      reference: "Ohm's Law Formula"
+      question: "This component converts mechanical energy from the engine into electrical energy in the Cessna 150.",
+      answers: ["Battery", "Alternator", "Starter", "Magneto"],
+      correctIndex: 1,
+      explanation: "The alternator is a belt-driven generator that produces electrical power from engine rotation.",
+      reference: "Alternator"
     },
     {
-      id: "ohm-002",
+      id: "alt-002",
       difficulty: 2,
       pointValue: 200,
       timeLimit: 15,
-      question: "A 10-ohm resistor has 2 amps of current flowing through it. What is the voltage drop across it?",
-      answers: ["5 Volts", "12 Volts", "0.2 Volts", "20 Volts"],
-      correctIndex: 3,
-      explanation: "Using V = I x R: 2 Amps * 10 Ohms = 20 Volts.",
-      reference: "Ohm's Law Calculation"
+      question: "The typical output of a Cessna 150 alternator is approximately this many amps.",
+      answers: ["30 amps", "60 amps", "100 amps", "150 amps"],
+      correctIndex: 1,
+      explanation: "The Cessna 150 typically uses a 60-amp belt-driven alternator.",
+      reference: "Alternator Specifications"
     },
     {
-      id: "ohm-003",
+      id: "alt-003",
       difficulty: 3,
       pointValue: 300,
       timeLimit: 15,
-      question: "A 28-volt circuit has a resistance of 7 ohms. How much current is flowing?",
-      answers: ["4 Amps", "196 Amps", "21 Amps", "0.25 Amps"],
-      correctIndex: 0,
-      explanation: "Using I = V / R: 28 Volts / 7 Ohms = 4 Amps.",
-      reference: "Ohm's Law Calculation"
+      question: "During preflight, the alternator belt should have approximately this much deflection when pressed.",
+      answers: ["No deflection (tight)", "1/2 inch", "2 inches", "Belt should be loose"],
+      correctIndex: 1,
+      explanation: "Proper belt tension is about 1/2 inch deflection when pressed with moderate force.",
+      reference: "Preflight Inspection"
     },
     {
-      id: "ohm-004",
+      id: "alt-004",
       difficulty: 3,
       pointValue: 400,
       timeLimit: 15,
-      question: "A lamp connected to a 14-volt source draws 2 amps. What is the lamp's resistance?",
-      answers: ["28 Ohms", "12 Ohms", "7 Ohms", "16 Ohms"],
+      question: "This device regulates alternator output to maintain approximately 14 volts and prevent overcharging.",
+      answers: ["Circuit breaker", "Bus bar", "Voltage regulator", "Rectifier"],
       correctIndex: 2,
-      explanation: "Using R = V / I: 14 Volts / 2 Amps = 7 Ohms.",
-      reference: "Ohm's Law Calculation"
+      explanation: "The voltage regulator is a solid-state device that controls alternator output voltage.",
+      reference: "Voltage Regulator"
     },
     {
-      id: "ohm-005",
+      id: "alt-005",
       difficulty: 4,
       pointValue: 500,
       timeLimit: 18,
-      question: "In a circuit with constant voltage, if you double the resistance, what happens to the current?",
-      answers: ["It doubles", "It stays the same", "It is cut in half", "It becomes zero"],
+      question: "If voltage exceeds this level due to regulator failure, it can damage avionics and boil the battery.",
+      answers: ["14.5 volts", "15 volts", "16-17 volts", "20 volts"],
       correctIndex: 2,
-      explanation: "Current and resistance are inversely proportional (I = V/R). If R doubles, I is halved.",
-      reference: "Ohm's Law Relationships"
+      explanation: "Overvoltage above 16-17 volts can damage avionics, burn out bulbs, and cause battery failure.",
+      reference: "Overvoltage Protection"
     }
   ],
 
-  "The Power Law": [
+  "Circuit Protection": [
     {
-      id: "pwr-001",
+      id: "cb-001",
       difficulty: 1,
       pointValue: 100,
       timeLimit: 10,
-      question: "What is the basic formula for electrical power (Watt's Law)?",
-      answers: ["P = I x R", "P = V / I", "P = V x I", "P = V / R"],
-      correctIndex: 2,
-      explanation: "Power (P) in Watts equals Voltage (V) multiplied by Current (I).",
-      reference: "Power Law Formula"
+      question: "This device automatically 'pops out' when current exceeds its rated capacity, protecting wiring from overheating.",
+      answers: ["Fuse", "Circuit breaker", "Switch", "Relay"],
+      correctIndex: 1,
+      explanation: "Circuit breakers automatically open when current is excessive, and can be manually reset.",
+      reference: "Circuit Breakers"
     },
     {
-      id: "pwr-002",
+      id: "cb-002",
       difficulty: 2,
       pointValue: 200,
       timeLimit: 15,
-      question: "A 28V circuit is drawing 10 amps. How much power is being consumed?",
-      answers: ["2.8 Watts", "280 Watts", "38 Watts", "0.35 Watts"],
+      question: "When a circuit breaker trips, it pops out approximately this distance.",
+      answers: ["1/16 inch", "1/8 inch", "1/4 inch", "1/2 inch"],
       correctIndex: 1,
-      explanation: "Using P = V x I: 28 Volts * 10 Amps = 280 Watts.",
-      reference: "Power Law Calculation"
+      explanation: "A tripped breaker pops out about 1/8 inch, providing a visual and tactile indication.",
+      reference: "Circuit Breaker Operation"
     },
     {
-      id: "pwr-003",
+      id: "cb-003",
       difficulty: 3,
       pointValue: 300,
       timeLimit: 15,
-      question: "What is the alternate formula for power when you only know current and resistance?",
-      answers: ["P = I² / R", "P = R² / I", "P = I x R²", "P = I² x R"],
-      correctIndex: 3,
-      explanation: "Since V = IR, substitute (IR) for V in P=VI, which gives P = (IR)I, or P = I²R.",
-      reference: "Power Law Formula"
+      question: "Circuit breakers in the Cessna 150 are typically located in this area of the cockpit.",
+      answers: ["Overhead panel", "Lower left panel", "Center pedestal", "Glare shield"],
+      correctIndex: 1,
+      explanation: "Circuit breakers are usually on the lower left panel, within easy reach of the pilot.",
+      reference: "Panel Layout"
     },
     {
-      id: "pwr-004",
+      id: "cb-004",
       difficulty: 3,
       pointValue: 400,
       timeLimit: 18,
-      question: "A 100-ohm resistor has 2 amps flowing through it. How much power is it dissipating?",
-      answers: ["200 Watts", "50 Watts", "400 Watts", "0.02 Watts"],
+      question: "If a circuit breaker repeatedly trips after being reset, you should do this.",
+      answers: ["Hold it in with your finger", "Replace it with a higher amp breaker", "Leave it popped and investigate the fault", "Tie it in with safety wire"],
       correctIndex: 2,
-      explanation: "Using P = I² x R: (2 Amps * 2 Amps) * 100 Ohms = 400 Watts.",
-      reference: "Power Law Calculation"
+      explanation: "Never force a breaker closed. A repeatedly tripping breaker indicates a fault that must be diagnosed.",
+      reference: "Troubleshooting"
     },
     {
-      id: "pwr-005",
+      id: "cb-005",
       difficulty: 4,
       pointValue: 500,
       timeLimit: 18,
-      question: "What is the alternate formula for power when you only know voltage and resistance?",
-      answers: ["P = V² / R", "P = R² / V", "P = V x R²", "P = V² x R"],
-      correctIndex: 0,
-      explanation: "Since I = V/R, substitute (V/R) for I in P=VI, which gives P = V(V/R), or P = V²/R.",
-      reference: "Power Law Formula"
+      question: "Circuit breakers are rated in these units to match the wire size and load requirements.",
+      answers: ["Volts", "Watts", "Amps", "Ohms"],
+      correctIndex: 2,
+      explanation: "Circuit breakers are rated in amps (5A, 10A, 15A, etc.) based on current capacity.",
+      reference: "Circuit Breaker Ratings"
     }
   ],
 
   // ==================== ROUND 2: DOUBLE JEOPARDY ====================
 
-  "Series Circuits": [
+  "Lighting Systems": [
     {
-      id: "ser-201",
+      id: "light-201",
       difficulty: 2,
       pointValue: 200,
       timeLimit: 12,
-      question: "In a series circuit, the total resistance (Rt) is calculated by:",
-      answers: ["Averaging all resistors", "Using the smallest resistor value", "Adding all individual resistances", "Rt = (R1*R2)/(R1+R2)"],
-      correctIndex: 2,
-      explanation: "In a series circuit, resistances add up: Rt = R1 + R2 + R3 + ...",
-      reference: "Series Circuit Rules"
+      question: "Position lights consist of red on this wingtip, green on the other, and white on the tail.",
+      answers: ["Right wingtip", "Left wingtip", "Either wingtip", "Center fuselage"],
+      correctIndex: 1,
+      explanation: "Red light is on the left wingtip, green on right - same as ship navigation lights.",
+      reference: "Position Lights"
     },
     {
-      id: "ser-202",
+      id: "light-202",
       difficulty: 3,
       pointValue: 400,
       timeLimit: 14,
-      question: "What is the rule for current in a series circuit?",
-      answers: ["It is the same through all components", "It divides at each component", "It is highest at the last component", "It is zero at the end of the loop"],
-      correctIndex: 0,
-      explanation: "A series circuit has only one path, so the current (flow) must be the same everywhere.",
-      reference: "Series Circuit Rules"
+      question: "This high-intensity white light is typically mounted in the wing leading edge and used during takeoff and landing.",
+      answers: ["Beacon light", "Strobe light", "Landing light", "Taxi light"],
+      correctIndex: 2,
+      explanation: "The landing light is a high-wattage (100-250W) white light for runway illumination.",
+      reference: "Landing Light"
     },
     {
-      id: "ser-203",
+      id: "light-203",
       difficulty: 4,
       pointValue: 600,
       timeLimit: 16,
-      question: "Three resistors are in series: 10 ohms, 20 ohms, and 30 ohms. What is the total resistance?",
-      answers: ["30 Ohms", "5.45 Ohms", "60 Ohms", "6000 Ohms"],
-      correctIndex: 2,
-      explanation: "Rt = R1 + R2 + R3. 10 + 20 + 30 = 60 Ohms.",
-      reference: "Series Circuit Calculation"
+      question: "The rotating red beacon on top of the tail indicates this status to ground personnel.",
+      answers: ["Electrical system on/engine running", "Emergency situation", "Low fuel", "Navigation system active"],
+      correctIndex: 0,
+      explanation: "The rotating beacon warns that electrical power is on and/or the engine is running or about to start.",
+      reference: "Beacon Light"
     },
     {
-      id: "ser-204",
+      id: "light-204",
       difficulty: 4,
       pointValue: 800,
       timeLimit: 18,
-      question: "This law states that the sum of all voltage drops in a series loop equals the source voltage.",
-      answers: ["Ohm's Law", "Kirchhoff's Current Law (KCL)", "Watt's Law", "Kirchhoff's Voltage Law (KVL)"],
-      correctIndex: 3,
-      explanation: "Kirchhoff's Voltage Law (KVL) describes how voltage is distributed in a closed loop.",
-      reference: "Kirchhoff's Voltage Law"
+      question: "When replacing halogen bulbs, never touch the glass with bare fingers because this causes premature failure.",
+      answers: ["Static electricity", "Skin oils creating hot spots", "Magnetic interference", "Chemical reaction with glass"],
+      correctIndex: 1,
+      explanation: "Skin oils on halogen bulbs create hot spots that cause premature failure. Use gloves or tissue.",
+      reference: "Bulb Replacement"
     },
     {
-      id: "ser-205",
+      id: "light-205",
       difficulty: 5,
       pointValue: 1000,
       timeLimit: 20,
-      question: "If one of three bulbs connected in series burns out (fails open), what happens to the other two?",
-      answers: ["They get brighter", "They get dimmer", "They both go out", "They are unaffected"],
+      question: "Panel lights in aircraft often use this color to preserve pilot night vision.",
+      answers: ["White", "Blue", "Red", "Green"],
       correctIndex: 2,
-      explanation: "A burned-out bulb creates an open circuit, breaking the only path for current and stopping all flow.",
-      reference: "Series Circuit Troubleshooting"
+      explanation: "Red lighting preserves night vision adaptation, while white provides better visibility but reduces night adaptation.",
+      reference: "Panel Lighting"
     }
   ],
 
-  "Parallel Circuits": [
+  "Switches & Controls": [
     {
-      id: "par-201",
+      id: "switch-201",
       difficulty: 2,
       pointValue: 200,
       timeLimit: 12,
-      question: "What is the rule for voltage in a parallel circuit?",
-      answers: ["It is the same across all branches", "It divides equally among all branches", "It is zero across all branches", "It is highest at the first branch"],
-      correctIndex: 0,
-      explanation: "Components in parallel are connected across the same two points, so they must have the same voltage.",
-      reference: "Parallel Circuit Rules"
+      question: "The avionics master switch should be turned OFF before this operation to protect sensitive electronics.",
+      answers: ["Takeoff", "Landing", "Engine start", "Taxiing"],
+      correctIndex: 2,
+      explanation: "Turn avionics OFF before engine start to protect radios and instruments from voltage spikes.",
+      reference: "Avionics Master Switch"
     },
     {
-      id: "par-202",
+      id: "switch-202",
       difficulty: 3,
       pointValue: 400,
       timeLimit: 14,
-      question: "This law states that the total current entering a junction must equal the total current leaving it.",
-      answers: ["Ohm's Law", "Kirchhoff's Current Law (KCL)", "Watt's Law", "Kirchhoff's Voltage Law (KVL)"],
-      correctIndex: 1,
-      explanation: "Kirchhoff's Current Law (KCL) describes how current splits in parallel branches.",
-      reference: "Kirchhoff's Current Law"
+      question: "Many Cessna 150s have a split master switch with these two positions that must both be ON for normal operation.",
+      answers: ["BAT and ALT", "FUEL and ELEC", "MAG and BAT", "ON and START"],
+      correctIndex: 0,
+      explanation: "The split master has BAT (battery) and ALT (alternator field) positions.",
+      reference: "Master Switch"
     },
     {
-      id: "par-203",
+      id: "switch-203",
       difficulty: 4,
       pointValue: 600,
       timeLimit: 16,
-      question: "Two 10-ohm resistors are in parallel. What is their total resistance?",
-      answers: ["20 Ohms", "10 Ohms", "5 Ohms", "0 Ohms"],
-      correctIndex: 2,
-      explanation: "Using (R1*R2)/(R1+R2): (10*10)/(10+10) = 100/20 = 5 Ohms. Total R is always less than the smallest branch.",
-      reference: "Parallel Circuit Calculation"
+      question: "Over time, switches can develop this problem from corrosion or carbon buildup, causing unreliable operation.",
+      answers: ["Low voltage", "High contact resistance", "Magnetic interference", "Capacitance"],
+      correctIndex: 1,
+      explanation: "High contact resistance from corrosion creates heat, voltage drops, and intermittent operation.",
+      reference: "Switch Maintenance"
     },
     {
-      id: "par-204",
+      id: "switch-204",
       difficulty: 4,
       pointValue: 800,
       timeLimit: 18,
-      question: "In a parallel circuit, total current (It) is calculated by:",
-      answers: ["Using the smallest branch current", "Averaging all branch currents", "Adding all individual branch currents", "It = I1 x I2 x I3..."],
-      correctIndex: 2,
-      explanation: "Total current is the sum of the currents in each branch: It = I1 + I2 + I3 + ...",
-      reference: "Parallel Circuit Rules"
+      question: "This switch controls the position lights (red-left, green-right, white-tail) required for night flight.",
+      answers: ["Landing light switch", "Nav light switch", "Beacon switch", "Strobe switch"],
+      correctIndex: 1,
+      explanation: "The navigation light switch controls the position lights required for night VFR operations.",
+      reference: "Navigation Lights"
     },
     {
-      id: "par-205",
+      id: "switch-205",
       difficulty: 5,
       pointValue: 1000,
       timeLimit: 20,
-      question: "If one of three bulbs connected in parallel burns out (fails open), what happens to the other two?",
-      answers: ["They get brighter", "They get dimmer", "They both go out", "They are unaffected"],
-      correctIndex: 3,
-      explanation: "Each parallel branch is independent. An open in one branch does not affect the others.",
-      reference: "Parallel Circuit Troubleshooting"
+      question: "To prevent switch contact corrosion and buildup, switches should be periodically done this way.",
+      answers: ["Cleaned with WD-40", "Exercised (turned on and off)", "Replaced every year", "Sealed with silicone"],
+      correctIndex: 1,
+      explanation: "Regular exercise (cycling) of switches helps prevent carbon buildup and maintains good contact.",
+      reference: "Preventive Maintenance"
     }
   ],
 
-  "Multimeter & Troubleshooting": [
+  "System Troubleshooting": [
     {
-      id: "mtr-201",
+      id: "trouble-201",
       difficulty: 2,
       pointValue: 200,
       timeLimit: 12,
-      question: "To measure voltage (VDC), a multimeter must be connected:",
-      answers: ["In series with the circuit", "In parallel (across) the component", "With the circuit power OFF", "In the AMPS jack"],
-      correctIndex: 1,
-      explanation: "Voltage is a measurement of potential difference, so the meter must be placed in parallel (across) the points.",
-      reference: "Multimeter Usage"
+      question: "If the master switch is ON but there's no electrical power, the first thing to check is this component.",
+      answers: ["Alternator belt", "Circuit breakers", "Battery connections and voltage", "Light bulbs"],
+      correctIndex: 2,
+      explanation: "Check battery connections and voltage (should be 12+ volts) first when troubleshooting no power.",
+      reference: "No Power Troubleshooting"
     },
     {
-      id: "mtr-202",
+      id: "trouble-202",
       difficulty: 3,
       pointValue: 400,
       timeLimit: 14,
-      question: "To measure current (AMPS), a multimeter must be connected:",
-      answers: ["In series (in-line) with the circuit", "In parallel (across) the component", "With the circuit power OFF", "In the VOLTS jack"],
-      correctIndex: 0,
-      explanation: "Current is a measure of flow, so the circuit must be opened and the meter placed in series (in-line).",
-      reference: "Multimeter Usage"
+      question: "When the alternator warning light illuminates in flight, the ammeter will show this indication.",
+      answers: ["Positive (charging)", "Zero", "Negative (discharging)", "Fluctuating"],
+      correctIndex: 2,
+      explanation: "When the alternator fails, the ammeter shows discharge (negative) as the battery provides all power.",
+      reference: "Alternator Failure"
     },
     {
-      id: "mtr-203",
+      id: "trouble-203",
       difficulty: 4,
       pointValue: 600,
       timeLimit: 16,
-      question: "What is the most critical safety step before measuring resistance (Ohms)?",
-      answers: ["Set the meter to the highest range", "Verify the meter's battery is good", "Ensure all circuit power is OFF", "Use alligator clips for safety"],
-      correctIndex: 2,
-      explanation: "An ohmmeter sends its own voltage. Measuring a powered circuit will, at minimum, destroy the meter.",
-      reference: "Multimeter Safety"
+      question: "Wire insulation worn through by rubbing against sharp edges is called this, and can cause short circuits.",
+      answers: ["Wire aging", "Chafing", "Oxidation", "Corrosion"],
+      correctIndex: 1,
+      explanation: "Chafing is wear caused by vibration and rubbing, a common cause of short circuits in aircraft wiring.",
+      reference: "Wiring Faults"
     },
     {
-      id: "mtr-204",
+      id: "trouble-204",
       difficulty: 4,
       pointValue: 800,
       timeLimit: 18,
-      question: "A technician reads 'OL' or 'Infinity' on their ohmmeter when checking a wire. This indicates:",
-      answers: ["A 'short circuit' to ground", "A good, low-resistance wire", "An 'open circuit' or break", "The wire has high current"],
-      correctIndex: 2,
-      explanation: "'OL' (Over Limit) means the resistance is too high to measure, indicating a break (an open circuit).",
-      reference: "Troubleshooting Opens"
+      question: "If alternator fails in flight, these non-essential items should be turned off immediately to conserve battery power.",
+      answers: ["All navigation instruments", "Pitot heat and landing lights", "All radios and transponder", "Engine instruments"],
+      correctIndex: 1,
+      explanation: "Turn off high-draw items (pitot heat, landing/taxi lights, extra radios) and plan to land soon.",
+      reference: "Load Management"
     },
     {
-      id: "mtr-205",
+      id: "trouble-205",
       difficulty: 5,
       pointValue: 1000,
       timeLimit: 20,
-      question: "A technician reads 0.2 Ohms when measuring from a wire to the aircraft airframe. This indicates:",
-      answers: ["A 'short circuit' to ground", "A good, isolated wire", "An 'open circuit' in the wire", "The wire's normal resistance"],
-      correctIndex: 0,
-      explanation: "A very low resistance path from a wire to ground (airframe) is the definition of a short circuit.",
-      reference: "Troubleshooting Shorts"
+      question: "A voltmeter reads 13.8-14.2V with engine running. If it drops below this voltage, the alternator may be failing.",
+      answers: ["13.0V", "12.5V", "12.0V", "11.5V"],
+      correctIndex: 1,
+      explanation: "System voltage below 12.5V with engine running indicates alternator is not charging properly.",
+      reference: "Voltage Monitoring"
     }
   ],
 
   // ==================== FINAL JEOPARDY ====================
 
   FINAL: {
-    cat: "Applied Circuit Troubleshooting",
+    cat: "Cessna 150 Electrical System Diagnosis",
     difficulty: 5,
     timeLimit: 30,
-    question: "A component does not work. A technician measures 28V at the component's positive terminal and 26V at its ground terminal (relative to airframe). The circuit breaker is NOT tripped. What is the most likely fault?",
+    question: "During cruise flight, the alternator warning light illuminates, ammeter shows discharge, but the voltmeter still reads 13.5V. After landing and inspecting the alternator belt (which is intact and properly tensioned), what is the most likely cause of this indication?",
     answers: [
-      "A short circuit in the power wire",
-      "A high-resistance (open) ground connection",
-      "A failed (open) component",
-      "A shorted (failed) component"
+      "Failed voltage regulator causing overvoltage",
+      "Open circuit in the alternator field wire or failed alternator field circuit breaker",
+      "Dead battery unable to accept charge",
+      "Faulty ammeter providing false indication"
     ],
     correctIndex: 1,
-    explanation: "A good ground should read near 0V. Reading 26V on the ground wire means the ground path is open or has high resistance, and the voltage is 'floating' up to the supply voltage.",
-    reference: "Troubleshooting Ground Faults"
+    explanation: "If the belt is good but the alternator doesn't charge, the field circuit is likely open. The voltmeter may temporarily show battery voltage (which hasn't depleted yet), but the alternator isn't producing power. Check the ALT position of master switch, field circuit breaker, and field wire connections.",
+    reference: "Advanced Electrical Troubleshooting"
   }
 };
 

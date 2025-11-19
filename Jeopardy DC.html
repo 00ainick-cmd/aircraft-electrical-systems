@@ -581,55 +581,55 @@ const QUESTION_BANK = {
       difficulty: 1,
       pointValue: 100,
       timeLimit: 10,
-      question: "This is the unit of measurement for electrical 'pressure' or potential difference.",
-      answers: ["Amperes (Amps)", "Ohms (Ω)", "Volts (V)", "Watts (W)"],
+      question: "During a pre-flight inspection, you need to verify the aircraft's main bus voltage. Which unit of measurement will be displayed on your meter?",
+      answers: ["Amperes (A)", "Ohms (Ω)", "Volts (V)", "Watts (W)"],
       correctIndex: 2,
-      explanation: "Voltage (Volts) is the electrical pressure that causes current to flow.",
-      reference: "Fundamentals of DC"
+      explanation: "Voltage (measured in Volts) represents the electrical pressure or potential difference in the system. Aircraft main buses typically operate at either 14V or 28V DC.",
+      reference: "DC Fundamentals - Electrical Units"
     },
     {
       id: "dc-002",
       difficulty: 2,
       pointValue: 200,
       timeLimit: 12,
-      question: "This is the unit of measurement for the rate of electron flow in a circuit.",
-      answers: ["Amperes (Amps)", "Ohms (Ω)", "Volts (V)", "Watts (W)"],
+      question: "A technician notices that a navigation light is dimmer than normal. When measuring the current draw, which unit indicates the rate of electron flow through the lamp?",
+      answers: ["Amperes (A)", "Ohms (Ω)", "Volts (V)", "Watts (W)"],
       correctIndex: 0,
-      explanation: "Current (Amperes) is the measure of how many electrons flow past a point per second.",
-      reference: "Fundamentals of DC"
+      explanation: "Current (measured in Amperes) indicates the rate of electron flow. A dim lamp may be drawing less current due to high resistance in the circuit or a failing component.",
+      reference: "DC Fundamentals - Current Flow"
     },
     {
       id: "dc-003",
       difficulty: 3,
       pointValue: 300,
       timeLimit: 14,
-      question: "A material, like rubber or plastic, that strongly opposes the flow of current is called:",
-      answers: ["A conductor", "A semiconductor", "A resistor", "An insulator"],
-      correctIndex: 3,
-      explanation: "Insulators have very high resistance and are used to prevent current from flowing where it is not wanted.",
-      reference: "Conductors vs. Insulators"
+      question: "When selecting wire for an aircraft's avionics bay, you choose Teflon-coated copper wire. Why is copper used for the conductor while Teflon is used for the coating?",
+      answers: ["Copper insulates; Teflon conducts", "Both are conductors of different capacities", "Copper conducts; Teflon insulates", "Both are insulators but copper is more flexible"],
+      correctIndex: 2,
+      explanation: "Copper is an excellent conductor with low resistance, allowing current to flow easily. Teflon is an insulator that prevents current from escaping the wire, providing safety and preventing shorts to the aircraft structure.",
+      reference: "Conductors and Insulators in Aircraft Wiring"
     },
     {
       id: "dc-004",
-      difficulty: 3,
+      difficulty: 4,
       pointValue: 400,
       timeLimit: 15,
-      question: "This is the unit of measurement for the opposition to current flow.",
-      answers: ["Amperes (Amps)", "Ohms (Ω)", "Volts (V)", "Watts (W)"],
-      correctIndex: 1,
-      explanation: "Resistance (Ohms) is the property that opposes the flow of current.",
-      reference: "Fundamentals of DC"
+      question: "An aircraft battery is rated at 24V and 17 amp-hours. What does the amp-hour rating tell a technician about battery capacity?",
+      answers: ["The battery's internal resistance", "The maximum voltage the battery can produce", "How long the battery can supply current before depletion", "The charging current required"],
+      correctIndex: 2,
+      explanation: "Amp-hour (Ah) rating indicates capacity - a 17Ah battery can theoretically supply 17 amps for 1 hour, or 1 amp for 17 hours. This helps technicians calculate how long emergency systems can operate on battery alone.",
+      reference: "Aircraft Battery Specifications"
     },
     {
       id: "dc-005",
-      difficulty: 4,
+      difficulty: 5,
       pointValue: 500,
       timeLimit: 18,
-      question: "In 'Direct Current' (DC), the electrons flow in:",
-      answers: ["Two directions, alternating", "One direction only", "A circular, spinning pattern", "High-frequency pulses"],
-      correctIndex: 1,
-      explanation: "Direct Current (DC) is defined by its unidirectional flow, typically from negative to positive.",
-      reference: "AC vs. DC"
+      question: "When troubleshooting a 28V DC system, you measure 28V at the bus but only 24V at a landing gear motor. What does this 4V difference indicate?",
+      answers: ["Normal voltage regulation", "The motor is operating correctly", "Excessive voltage drop in the circuit wiring", "The generator is overcharging"],
+      correctIndex: 2,
+      explanation: "A 4V drop (14% of source voltage) exceeds the typical 5% maximum allowable voltage drop, indicating high resistance in the circuit. This could be caused by corroded connectors, undersized wiring, or loose terminals requiring immediate attention.",
+      reference: "Voltage Drop Analysis and Limits"
     }
   ],
 
@@ -639,55 +639,55 @@ const QUESTION_BANK = {
       difficulty: 1,
       pointValue: 100,
       timeLimit: 10,
-      question: "What is the correct formula for Ohm's Law?",
-      answers: ["V = I x R", "R = V x I", "I = V x R", "P = V x I"],
-      correctIndex: 0,
-      explanation: "Ohm's Law states Voltage (V) equals Current (I) multiplied by Resistance (R).",
-      reference: "Ohm's Law Formula"
+      question: "A technician needs to calculate current in a circuit. Which formula correctly represents Ohm's Law?",
+      answers: ["I = V × R", "V = I × R", "R = V × I", "P = V × I"],
+      correctIndex: 1,
+      explanation: "Ohm's Law states V = I × R (Voltage equals Current times Resistance). This can be rearranged to find any value: I = V/R or R = V/I.",
+      reference: "Ohm's Law Fundamentals"
     },
     {
       id: "ohm-002",
       difficulty: 2,
       pointValue: 200,
-      timeLimit: 15,
-      question: "A 10-ohm resistor has 2 amps of current flowing through it. What is the voltage drop across it?",
-      answers: ["5 Volts", "12 Volts", "0.2 Volts", "20 Volts"],
-      correctIndex: 3,
-      explanation: "Using V = I x R: 2 Amps * 10 Ohms = 20 Volts.",
-      reference: "Ohm's Law Calculation"
+      timeLimit: 12,
+      question: "A 28V aircraft system has a taxi light with 4 ohms of resistance. How much current flows through the light when energized?",
+      answers: ["0.14 A", "7 A", "32 A", "112 A"],
+      correctIndex: 1,
+      explanation: "Using I = V/R: 28V ÷ 4Ω = 7 Amps. This current value helps determine proper wire gauge and circuit breaker sizing for the taxi light circuit.",
+      reference: "Ohm's Law Current Calculation"
     },
     {
       id: "ohm-003",
       difficulty: 3,
       pointValue: 300,
       timeLimit: 15,
-      question: "A 28-volt circuit has a resistance of 7 ohms. How much current is flowing?",
-      answers: ["4 Amps", "196 Amps", "21 Amps", "0.25 Amps"],
-      correctIndex: 0,
-      explanation: "Using I = V / R: 28 Volts / 7 Ohms = 4 Amps.",
-      reference: "Ohm's Law Calculation"
+      question: "A strobe light circuit has 2 amps flowing through a 14V system. What is the total resistance of the strobe light and its wiring?",
+      answers: ["28 Ω", "12 Ω", "7 Ω", "0.14 Ω"],
+      correctIndex: 2,
+      explanation: "Using R = V/I: 14V ÷ 2A = 7 Ohms total circuit resistance. This includes both the strobe light resistance and any wire/connector resistance in the circuit.",
+      reference: "Ohm's Law Resistance Calculation"
     },
     {
       id: "ohm-004",
-      difficulty: 3,
+      difficulty: 4,
       pointValue: 400,
-      timeLimit: 15,
-      question: "A lamp connected to a 14-volt source draws 2 amps. What is the lamp's resistance?",
-      answers: ["28 Ohms", "12 Ohms", "7 Ohms", "16 Ohms"],
+      timeLimit: 16,
+      question: "During troubleshooting, you find a fuel pump drawing 10A through a circuit with 2.8Ω total resistance. What should the system voltage be?",
+      answers: ["3.6 V", "7.2 V", "28 V", "36 V"],
       correctIndex: 2,
-      explanation: "Using R = V / I: 14 Volts / 2 Amps = 7 Ohms.",
-      reference: "Ohm's Law Calculation"
+      explanation: "Using V = I × R: 10A × 2.8Ω = 28V. This confirms the aircraft uses a 28V DC system. If you measured different values, it would indicate a fault in voltage regulation or circuit resistance.",
+      reference: "Ohm's Law Voltage Calculation"
     },
     {
       id: "ohm-005",
-      difficulty: 4,
+      difficulty: 5,
       pointValue: 500,
       timeLimit: 18,
-      question: "In a circuit with constant voltage, if you double the resistance, what happens to the current?",
-      answers: ["It doubles", "It stays the same", "It is cut in half", "It becomes zero"],
-      correctIndex: 2,
-      explanation: "Current and resistance are inversely proportional (I = V/R). If R doubles, I is halved.",
-      reference: "Ohm's Law Relationships"
+      question: "A landing light draws 9A at 28V when new. After several years, it draws only 7A at the same voltage. What has changed and why is this significant?",
+      answers: ["Resistance decreased; light will be brighter", "Resistance increased; possible high-resistance fault", "Voltage regulation improved", "Current is now more efficient"],
+      correctIndex: 1,
+      explanation: "Using R = V/I: New = 28V/9A = 3.1Ω; Old = 28V/7A = 4Ω. The 29% increase in resistance reduces current flow and light output. This indicates degradation—possibly corroded terminals, damaged wiring, or a failing lamp filament requiring investigation.",
+      reference: "Ohm's Law Troubleshooting Applications"
     }
   ],
 
@@ -697,55 +697,55 @@ const QUESTION_BANK = {
       difficulty: 1,
       pointValue: 100,
       timeLimit: 10,
-      question: "What is the basic formula for electrical power (Watt's Law)?",
-      answers: ["P = I x R", "P = V / I", "P = V x I", "P = V / R"],
+      question: "To calculate the power consumption of a component in an aircraft electrical system, which formula is correct?",
+      answers: ["P = V / I", "P = I / R", "P = V × I", "P = R × V"],
       correctIndex: 2,
-      explanation: "Power (P) in Watts equals Voltage (V) multiplied by Current (I).",
-      reference: "Power Law Formula"
+      explanation: "Power (P) in Watts equals Voltage (V) times Current (I). This formula helps technicians determine if circuits and components are properly sized for the electrical load.",
+      reference: "Power Law Fundamentals"
     },
     {
       id: "pwr-002",
       difficulty: 2,
       pointValue: 200,
-      timeLimit: 15,
-      question: "A 28V circuit is drawing 10 amps. How much power is being consumed?",
-      answers: ["2.8 Watts", "280 Watts", "38 Watts", "0.35 Watts"],
-      correctIndex: 1,
-      explanation: "Using P = V x I: 28 Volts * 10 Amps = 280 Watts.",
-      reference: "Power Law Calculation"
+      timeLimit: 12,
+      question: "A heated pitot tube operates on a 28V system and draws 5 amps. How much power does it consume?",
+      answers: ["5.6 W", "33 W", "140 W", "560 W"],
+      correctIndex: 2,
+      explanation: "Using P = V × I: 28V × 5A = 140 Watts. Knowing power consumption helps technicians verify the aircraft's electrical system can handle the load and ensures proper circuit protection.",
+      reference: "Power Calculation - Basic"
     },
     {
       id: "pwr-003",
       difficulty: 3,
       pointValue: 300,
       timeLimit: 15,
-      question: "What is the alternate formula for power when you only know current and resistance?",
-      answers: ["P = I² / R", "P = R² / I", "P = I x R²", "P = I² x R"],
-      correctIndex: 3,
-      explanation: "Since V = IR, substitute (IR) for V in P=VI, which gives P = (IR)I, or P = I²R.",
-      reference: "Power Law Formula"
+      question: "A windshield anti-ice system consumes 400W on a 28V system. What current must the circuit breaker be rated for (minimum)?",
+      answers: ["7.14 A", "14.3 A", "28 A", "11,200 A"],
+      correctIndex: 1,
+      explanation: "Using I = P/V: 400W ÷ 28V = 14.3 Amps. The circuit breaker must be rated at or above this value, typically the next standard size up (15A or 20A) to prevent nuisance trips during normal operation.",
+      reference: "Circuit Protection Sizing"
     },
     {
       id: "pwr-004",
-      difficulty: 3,
+      difficulty: 4,
       pointValue: 400,
-      timeLimit: 18,
-      question: "A 100-ohm resistor has 2 amps flowing through it. How much power is it dissipating?",
-      answers: ["200 Watts", "50 Watts", "400 Watts", "0.02 Watts"],
+      timeLimit: 16,
+      question: "A 5-ohm resistor in a 28V circuit dissipates heat. Using the formula P = V²/R, how much power is converted to heat?",
+      answers: ["5.6 W", "140 W", "156.8 W", "784 W"],
       correctIndex: 2,
-      explanation: "Using P = I² x R: (2 Amps * 2 Amps) * 100 Ohms = 400 Watts.",
-      reference: "Power Law Calculation"
+      explanation: "Using P = V²/R: (28V)² ÷ 5Ω = 784 ÷ 5 = 156.8 Watts. This heat must be dissipated properly—the resistor needs adequate heat sinking or ventilation to prevent damage to nearby components.",
+      reference: "Power Dissipation and Heat Management"
     },
     {
       id: "pwr-005",
-      difficulty: 4,
+      difficulty: 5,
       pointValue: 500,
       timeLimit: 18,
-      question: "What is the alternate formula for power when you only know voltage and resistance?",
-      answers: ["P = V² / R", "P = R² / V", "P = V x R²", "P = V² x R"],
-      correctIndex: 0,
-      explanation: "Since I = V/R, substitute (V/R) for I in P=VI, which gives P = V(V/R), or P = V²/R.",
-      reference: "Power Law Formula"
+      question: "An avionics cooling fan rated at 50W stops working. The replacement is rated 28V/3A. Can it be used as a direct replacement?",
+      answers: ["Yes—specifications are equivalent", "No—the replacement draws too much power", "No—the replacement draws too little power", "Yes—but only if the circuit breaker is upgraded"],
+      correctIndex: 1,
+      explanation: "Original: 50W. Replacement: P = 28V × 3A = 84W. The replacement consumes 68% more power than original, which could overload the wiring and circuit protection. It would also generate more heat and may not fit the mounting. A proper 50W replacement must be sourced.",
+      reference: "Component Replacement Power Matching"
     }
   ],
 
@@ -757,55 +757,55 @@ const QUESTION_BANK = {
       difficulty: 2,
       pointValue: 200,
       timeLimit: 12,
-      question: "In a series circuit, the total resistance (Rt) is calculated by:",
-      answers: ["Averaging all resistors", "Using the smallest resistor value", "Adding all individual resistances", "Rt = (R1*R2)/(R1+R2)"],
+      question: "Three resistors (10Ω, 20Ω, 30Ω) are connected in series to the 28V essential bus. What is the total circuit resistance?",
+      answers: ["5.45 Ω", "20 Ω", "60 Ω", "6,000 Ω"],
       correctIndex: 2,
-      explanation: "In a series circuit, resistances add up: Rt = R1 + R2 + R3 + ...",
-      reference: "Series Circuit Rules"
+      explanation: "In a series circuit, resistances add directly: Rt = R1 + R2 + R3 = 10Ω + 20Ω + 30Ω = 60Ω. This determines the total opposition to current flow in the circuit.",
+      reference: "Series Circuit Total Resistance"
     },
     {
       id: "ser-202",
       difficulty: 3,
       pointValue: 400,
       timeLimit: 14,
-      question: "What is the rule for current in a series circuit?",
-      answers: ["It is the same through all components", "It divides at each component", "It is highest at the last component", "It is zero at the end of the loop"],
-      correctIndex: 0,
-      explanation: "A series circuit has only one path, so the current (flow) must be the same everywhere.",
-      reference: "Series Circuit Rules"
+      question: "Three position lights are wired in series with a total circuit resistance of 42Ω on a 14V system. If you measure the current at any point in the circuit, what will it be?",
+      answers: ["Different at each light", "0.33 A everywhere", "1.0 A at the first light only", "14 A everywhere"],
+      correctIndex: 1,
+      explanation: "In a series circuit, current is identical throughout because there's only one path. Using I = V/R: 14V ÷ 42Ω = 0.33A. This same current flows through all three lights.",
+      reference: "Series Circuit Current Rule"
     },
     {
       id: "ser-203",
       difficulty: 4,
       pointValue: 600,
       timeLimit: 16,
-      question: "Three resistors are in series: 10 ohms, 20 ohms, and 30 ohms. What is the total resistance?",
-      answers: ["30 Ohms", "5.45 Ohms", "60 Ohms", "6000 Ohms"],
-      correctIndex: 2,
-      explanation: "Rt = R1 + R2 + R3. 10 + 20 + 30 = 60 Ohms.",
-      reference: "Series Circuit Calculation"
+      question: "A 28V circuit has two loads in series. Load 1 drops 12V. According to Kirchhoff's Voltage Law, what voltage drops across Load 2?",
+      answers: ["12 V", "16 V", "28 V", "40 V"],
+      correctIndex: 1,
+      explanation: "Kirchhoff's Voltage Law states that the sum of voltage drops equals source voltage. If the source is 28V and Load 1 drops 12V, then Load 2 must drop: 28V - 12V = 16V. All voltage must be accounted for.",
+      reference: "Kirchhoff's Voltage Law (KVL)"
     },
     {
       id: "ser-204",
       difficulty: 4,
       pointValue: 800,
       timeLimit: 18,
-      question: "This law states that the sum of all voltage drops in a series loop equals the source voltage.",
-      answers: ["Ohm's Law", "Kirchhoff's Current Law (KCL)", "Watt's Law", "Kirchhoff's Voltage Law (KVL)"],
-      correctIndex: 3,
-      explanation: "Kirchhoff's Voltage Law (KVL) describes how voltage is distributed in a closed loop.",
-      reference: "Kirchhoff's Voltage Law"
+      question: "An annunciator panel has 5 indicator lights in series, each with 100Ω resistance. On a 28V bus, what is the voltage drop across each light?",
+      answers: ["5.6 V each", "28 V each", "0.056 V each", "140 V each"],
+      correctIndex: 0,
+      explanation: "Total resistance: 5 × 100Ω = 500Ω. Current: 28V ÷ 500Ω = 0.056A. Voltage per light: V = I × R = 0.056A × 100Ω = 5.6V. Each identical resistor drops an equal share of the total voltage.",
+      reference: "Series Circuit Voltage Division"
     },
     {
       id: "ser-205",
       difficulty: 5,
       pointValue: 1000,
       timeLimit: 20,
-      question: "If one of three bulbs connected in series burns out (fails open), what happens to the other two?",
-      answers: ["They get brighter", "They get dimmer", "They both go out", "They are unaffected"],
-      correctIndex: 2,
-      explanation: "A burned-out bulb creates an open circuit, breaking the only path for current and stopping all flow.",
-      reference: "Series Circuit Troubleshooting"
+      question: "A string of cockpit panel lights wired in series suddenly goes completely dark. A continuity check shows infinite resistance (OL) at one lamp socket. What is the diagnosis and safety concern?",
+      answers: ["Normal lamp failure—no safety concern", "Open circuit at that lamp—loss of all panel illumination", "Short circuit at that lamp—fire hazard", "Ground fault—possible electrical shock"],
+      correctIndex: 1,
+      explanation: "An open (infinite resistance) in any series component breaks the only current path, de-energizing all loads downstream. In a series lighting circuit, one failed lamp means total loss of panel illumination—a significant safety concern for night/IMC operations requiring immediate repair.",
+      reference: "Series Circuit Failure Analysis"
     }
   ],
 
@@ -815,55 +815,55 @@ const QUESTION_BANK = {
       difficulty: 2,
       pointValue: 200,
       timeLimit: 12,
-      question: "What is the rule for voltage in a parallel circuit?",
-      answers: ["It is the same across all branches", "It divides equally among all branches", "It is zero across all branches", "It is highest at the first branch"],
-      correctIndex: 0,
-      explanation: "Components in parallel are connected across the same two points, so they must have the same voltage.",
-      reference: "Parallel Circuit Rules"
+      question: "Three instruments are connected in parallel to a 28V bus. What voltage is applied to each instrument?",
+      answers: ["9.33 V each", "28 V to the first, less to others", "28 V to each", "84 V total, divided equally"],
+      correctIndex: 2,
+      explanation: "In parallel circuits, voltage is equal across all branches because they're connected to the same two points. Each instrument receives the full 28V bus voltage regardless of its individual current draw.",
+      reference: "Parallel Circuit Voltage Rule"
     },
     {
       id: "par-202",
       difficulty: 3,
       pointValue: 400,
       timeLimit: 14,
-      question: "This law states that the total current entering a junction must equal the total current leaving it.",
-      answers: ["Ohm's Law", "Kirchhoff's Current Law (KCL)", "Watt's Law", "Kirchhoff's Voltage Law (KVL)"],
-      correctIndex: 1,
-      explanation: "Kirchhoff's Current Law (KCL) describes how current splits in parallel branches.",
-      reference: "Kirchhoff's Current Law"
+      question: "According to Kirchhoff's Current Law, if 10A flows from a bus to a junction that splits into three branches drawing 3A, 4A, and 3A respectively, is this circuit operating correctly?",
+      answers: ["Yes—currents entering equal currents leaving", "No—there is 2A unaccounted for", "No—branch currents should be equal", "Yes—but only if loads are identical"],
+      correctIndex: 0,
+      explanation: "Kirchhoff's Current Law states current entering a junction must equal current leaving. Here: 10A in = 3A + 4A + 3A = 10A out. The circuit is operating correctly with current dividing according to each branch's resistance.",
+      reference: "Kirchhoff's Current Law (KCL)"
     },
     {
       id: "par-203",
       difficulty: 4,
       pointValue: 600,
       timeLimit: 16,
-      question: "Two 10-ohm resistors are in parallel. What is their total resistance?",
-      answers: ["20 Ohms", "10 Ohms", "5 Ohms", "0 Ohms"],
+      question: "Two 10Ω landing light elements are wired in parallel. What is the combined resistance of this parallel combination?",
+      answers: ["20 Ω", "10 Ω", "5 Ω", "0.2 Ω"],
       correctIndex: 2,
-      explanation: "Using (R1*R2)/(R1+R2): (10*10)/(10+10) = 100/20 = 5 Ohms. Total R is always less than the smallest branch.",
-      reference: "Parallel Circuit Calculation"
+      explanation: "For two equal resistors in parallel: Rt = R/2 = 10Ω/2 = 5Ω. The parallel combination always has less resistance than the smallest individual branch because current has multiple paths. This doubles the current draw from the bus.",
+      reference: "Parallel Resistance Calculation"
     },
     {
       id: "par-204",
       difficulty: 4,
       pointValue: 800,
       timeLimit: 18,
-      question: "In a parallel circuit, total current (It) is calculated by:",
-      answers: ["Using the smallest branch current", "Averaging all branch currents", "Adding all individual branch currents", "It = I1 x I2 x I3..."],
+      question: "Three avionics units on a 28V bus draw 2A, 3A, and 5A respectively. What is the total current supplied by the bus?",
+      answers: ["3.33 A (average)", "5 A (largest load)", "10 A (sum of all)", "30 A (product)"],
       correctIndex: 2,
-      explanation: "Total current is the sum of the currents in each branch: It = I1 + I2 + I3 + ...",
-      reference: "Parallel Circuit Rules"
+      explanation: "In parallel circuits, total current equals the sum of branch currents: It = I1 + I2 + I3 = 2A + 3A + 5A = 10A. The bus circuit breaker or wire must be rated to handle this combined current draw.",
+      reference: "Parallel Circuit Total Current"
     },
     {
       id: "par-205",
       difficulty: 5,
       pointValue: 1000,
       timeLimit: 20,
-      question: "If one of three bulbs connected in parallel burns out (fails open), what happens to the other two?",
-      answers: ["They get brighter", "They get dimmer", "They both go out", "They are unaffected"],
-      correctIndex: 3,
-      explanation: "Each parallel branch is independent. An open in one branch does not affect the others.",
-      reference: "Parallel Circuit Troubleshooting"
+      question: "Five identical cockpit lights are wired in parallel to a 28V bus. One bulb fails open. What happens to the remaining four lights?",
+      answers: ["They all go out", "They become 25% brighter", "They operate normally", "They become 20% dimmer"],
+      correctIndex: 2,
+      explanation: "In parallel, each branch operates independently. An open in one branch doesn't affect others since they still have their own complete path from source to ground. The remaining four lights continue operating at normal brightness—a key safety advantage of parallel circuits.",
+      reference: "Parallel Circuit Failure Analysis"
     }
   ],
 
@@ -873,55 +873,55 @@ const QUESTION_BANK = {
       difficulty: 2,
       pointValue: 200,
       timeLimit: 12,
-      question: "To measure voltage (VDC), a multimeter must be connected:",
-      answers: ["In series with the circuit", "In parallel (across) the component", "With the circuit power OFF", "In the AMPS jack"],
+      question: "To check if a 28V bus is energized, how must the multimeter be connected?",
+      answers: ["In series with the bus", "In parallel across bus and ground", "With probes touching together first", "With power removed from the bus"],
       correctIndex: 1,
-      explanation: "Voltage is a measurement of potential difference, so the meter must be placed in parallel (across) the points.",
-      reference: "Multimeter Usage"
+      explanation: "Voltage is measured in parallel (across two points) because it measures potential difference. Connect the positive probe to the bus and negative to ground to read the voltage difference between them.",
+      reference: "Multimeter Voltage Measurement"
     },
     {
       id: "mtr-202",
       difficulty: 3,
       pointValue: 400,
       timeLimit: 14,
-      question: "To measure current (AMPS), a multimeter must be connected:",
-      answers: ["In series (in-line) with the circuit", "In parallel (across) the component", "With the circuit power OFF", "In the VOLTS jack"],
-      correctIndex: 0,
-      explanation: "Current is a measure of flow, so the circuit must be opened and the meter placed in series (in-line).",
-      reference: "Multimeter Usage"
+      question: "To measure current draw of a strobe light, the technician must:",
+      answers: ["Connect meter in parallel with the strobe", "Connect meter in series by opening the circuit", "Set meter to measure resistance", "Use voltage measurement and calculate current"],
+      correctIndex: 1,
+      explanation: "Current measurement requires the meter to be in series (in-line) with the load. Open the circuit, insert the ammeter in the current path, then restore power. All current must flow through the meter to be measured.",
+      reference: "Multimeter Current Measurement"
     },
     {
       id: "mtr-203",
       difficulty: 4,
       pointValue: 600,
       timeLimit: 16,
-      question: "What is the most critical safety step before measuring resistance (Ohms)?",
-      answers: ["Set the meter to the highest range", "Verify the meter's battery is good", "Ensure all circuit power is OFF", "Use alligator clips for safety"],
+      question: "Before measuring resistance of a suspected faulty relay coil, what is the CRITICAL first step?",
+      answers: ["Select the lowest ohms range", "Zero the meter with probes shorted", "Remove all power from the circuit", "Verify the relay is installed correctly"],
       correctIndex: 2,
-      explanation: "An ohmmeter sends its own voltage. Measuring a powered circuit will, at minimum, destroy the meter.",
-      reference: "Multimeter Safety"
+      explanation: "CRITICAL: All power must be removed before measuring resistance. An ohmmeter sends its own small current through the circuit. External voltage will cause false readings and can damage or destroy the meter.",
+      reference: "Ohmmeter Safety Procedures"
     },
     {
       id: "mtr-204",
       difficulty: 4,
       pointValue: 800,
       timeLimit: 18,
-      question: "A technician reads 'OL' or 'Infinity' on their ohmmeter when checking a wire. This indicates:",
-      answers: ["A 'short circuit' to ground", "A good, low-resistance wire", "An 'open circuit' or break", "The wire has high current"],
+      question: "When measuring a wire's continuity with an ohmmeter, the display shows 'OL' (Over Limit). What does this indicate?",
+      answers: ["The wire has normal continuity", "The wire has a short to ground", "The wire has an open (break)", "The meter battery is dead"],
       correctIndex: 2,
-      explanation: "'OL' (Over Limit) means the resistance is too high to measure, indicating a break (an open circuit).",
-      reference: "Troubleshooting Opens"
+      explanation: "'OL' or '∞' indicates infinite resistance—no continuity exists between the probe points. This means there's a break (open) in the wire, possibly from a cut, corrosion, or failed connector requiring repair or replacement.",
+      reference: "Interpreting Ohmmeter Readings"
     },
     {
       id: "mtr-205",
       difficulty: 5,
       pointValue: 1000,
       timeLimit: 20,
-      question: "A technician reads 0.2 Ohms when measuring from a wire to the aircraft airframe. This indicates:",
-      answers: ["A 'short circuit' to ground", "A good, isolated wire", "An 'open circuit' in the wire", "The wire's normal resistance"],
-      correctIndex: 0,
-      explanation: "A very low resistance path from a wire to ground (airframe) is the definition of a short circuit.",
-      reference: "Troubleshooting Shorts"
+      question: "A technician measures 0.3Ω between a wire conductor and the aircraft airframe (ground). The wire should be insulated. What condition exists and what is the risk?",
+      answers: ["Normal reading—wire has good ground return", "High-resistance short—possible chafing, risk of fire/system malfunction", "Open circuit—wire is properly insulated", "Capacitive coupling—normal in RF environments"],
+      correctIndex: 1,
+      explanation: "Any measurable resistance between an insulated conductor and ground indicates a short circuit. 0.3Ω shows the insulation is breached (possibly from chafing). This creates a current path to ground that could cause circuit malfunction, tripped breakers, or fire from arcing. Immediate repair required.",
+      reference: "Short Circuit Diagnosis"
     }
   ],
 
@@ -931,16 +931,16 @@ const QUESTION_BANK = {
     cat: "Applied Circuit Troubleshooting",
     difficulty: 5,
     timeLimit: 30,
-    question: "A component does not work. A technician measures 28V at the component's positive terminal and 26V at its ground terminal (relative to airframe). The circuit breaker is NOT tripped. What is the most likely fault?",
+    question: "A fuel pump does not operate. You measure 28V at the pump's power input terminal but 25V at its ground terminal (both referenced to airframe ground). The circuit breaker is in and the pump connector shows no corrosion. Based on these measurements, what is the most likely cause?",
     answers: [
-      "A short circuit in the power wire",
-      "A high-resistance (open) ground connection",
-      "A failed (open) component",
-      "A shorted (failed) component"
+      "Faulty fuel pump motor (failed open)",
+      "Open circuit in the power feed wire",
+      "High-resistance ground connection",
+      "Tripped or faulty circuit breaker"
     ],
-    correctIndex: 1,
-    explanation: "A good ground should read near 0V. Reading 26V on the ground wire means the ground path is open or has high resistance, and the voltage is 'floating' up to the supply voltage.",
-    reference: "Troubleshooting Ground Faults"
+    correctIndex: 2,
+    explanation: "A good ground should read 0V (or nearly 0V) relative to airframe ground. Measuring 25V at the ground terminal means 25V is being 'dropped' across the ground path due to high resistance (only 3V available across the pump: 28V - 25V = 3V). This is classic ground fault behavior—the ground connection has high resistance (corroded terminal, broken wire strands, loose hardware). The power side is good (28V present). If the pump had failed open, ground would read 0V. The solution is to trace and repair the ground path.",
+    reference: "Advanced Ground Fault Diagnosis"
   }
 };
 

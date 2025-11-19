@@ -146,216 +146,271 @@
 (function(){
   // ---------- Data (embedded directly – no document.write) ----------
   const FIXED_CARDS = [
-  
   {
-    "term": "Voltage (V)",
-    "definition": "The electrical pressure or potential difference that causes electrons to flow, often symbolized as E (electromotive force) or V, and is measured in Volts (V) [4-6]. In aircraft, standard DC voltages are typically 14V or 28V [3, 4, 7, 8].",
-    "analogy": "The height of a waterfall or the water pressure in a hose [4-6, 9].",
+    "term": "Voltage (V or E)",
+    "definition": "The electrical pressure or potential difference that pushes electrons through a conductor, measured in Volts. In aircraft electrical systems, standard DC bus voltages are 14V (single-engine) or 28V (multi-engine/transport). Per AC 43.13-1B, nominal battery voltage for a 12-cell lead-acid is 24V, rising to 28V when charging.",
+    "analogy": "Like water pressure in a hose - higher pressure (voltage) pushes more water (electrons) through the pipe. A 28V aircraft system has twice the 'push' of a 14V system.",
     "unit": "Volt (V)",
-    "tags": "DC 101|fundamentals|measurement"
+    "tags": "DC Fundamentals|Measurement|Troubleshooting"
   },
   {
     "term": "Current (I)",
-    "definition": "The flow rate of electrons (electrical charge) through a conductor, measured in Amperes (A) [7, 9-11]. Controlling current is essential for safe avionics operation [12].",
-    "analogy": "The flow rate or amount of water moving through a pipe or hose [9, 10, 13].",
+    "definition": "The rate of electron flow through a conductor, measured in Amperes (A). One ampere equals one coulomb of charge passing a point per second. Aircraft wire gauge selection per AC 43.13-1B depends on current-carrying capacity - a 20A circuit requires minimum 16 AWG wire.",
+    "analogy": "Like the flow rate of water through a pipe measured in gallons per minute. More current means more electrons flowing past a point each second.",
     "unit": "Ampere (A)",
-    "tags": "DC 101|fundamentals|measurement"
+    "tags": "DC Fundamentals|Measurement|Wire Sizing"
   },
   {
     "term": "Resistance (R)",
-    "definition": "The opposition or 'friction' to electron flow through a material, measured in Ohms ($\\Omega$) [9, 13-15]. Resistance is used to control current and protect sensitive avionics components [12, 16].",
-    "analogy": "Rocks in a riverbed that impede water flow, or the diameter of a hose (smaller hose = higher resistance) [9, 13, 14].",
-    "unit": "Ohm ($\\Omega$)",
-    "tags": "DC 101|fundamentals|measurement"
-  },
-  {
-    "term": "Ohm’s Law (V=I×R)",
-    "definition": "The fundamental mathematical relationship describing voltage, current, and resistance: Voltage equals Current multiplied by Resistance (V = I × R) [2, 10, 12, 17, 18]. This is the most important tool for troubleshooting electrical issues [12, 19].",
-    "analogy": "The backbone of every electrical problem solved in a small aircraft [19].",
-    "unit": "DC 102 (Formula)",
-    "tags": "formula|troubleshooting"
-  },
-  {
-    "term": "Ohm’s Law Triangle",
-    "definition": "A visual memory aid used by technicians where V is placed at the top, and I and R are at the base; covering the desired variable reveals the correct formula [20, 21].",
-    "analogy": "A fast, foolproof method to recall the three core electrical relationships [20].",
-    "unit": "DC 102 (Tool)",
-    "tags": "formula|tool"
-  },
-  {
-    "term": "Ohm's Law (Current Formula)",
-    "definition": "A derived formula stating that Current equals Voltage divided by Resistance (I = V $\\div$ R) [10, 17, 22]. This is used to calculate the electrical load to select proper circuit protection [23].",
-    "analogy": "Finding the flow rate when you know the pressure and the size of the restriction [17].",
-    "unit": "DC 102 (Formula)",
-    "tags": "formula|troubleshooting"
-  },
-  {
-    "term": "Ohm's Law (Resistance Formula)",
-    "definition": "A derived formula stating that Resistance equals Voltage divided by Current (R = V $\\div$ I) [14, 17, 22]. This is used to determine the resistance of components like light bulbs or heating elements [14, 20].",
-    "analogy": "Finding the size of the obstruction when you know the pressure and the flow rate [17].",
-    "unit": "DC 102 (Formula)",
-    "tags": "formula|troubleshooting"
-  },
-  {
-    "term": "Electrical Power (P)",
-    "definition": "The rate of doing work or consuming energy in a circuit, calculated primarily using P = V $\\times$ I [24-27]. Power calculations are critical for proper wire sizing and circuit breaker selection [2, 25, 28, 29].",
-    "analogy": "The volume or amount of work being produced, or the energy consumed by a device [24, 30, 31].",
-    "unit": "Watt (W)",
-    "tags": "DC 102|calculations|safety"
-  },
-  {
-    "term": "Watt's Law (Derived)",
-    "definition": "Alternative formulas derived from Ohm's Law and Power, such as P = I² $\\times$ R and P = V² $\\div$ R, useful when current or voltage measurements are difficult to obtain [25, 26, 32, 33].",
-    "analogy": "Alternative routes to calculate the work being done if you can't measure all the basic variables [32].",
-    "unit": "DC 102 (Formula)",
-    "tags": "formula|calculations"
+    "definition": "Opposition to electron flow in a circuit, measured in Ohms (Ω). All conductors have some resistance; aircraft wiring resistance increases with length and decreases with wire gauge. High resistance connections from corrosion are a primary cause of electrical failures in aircraft.",
+    "analogy": "Like a narrow section in a water pipe that restricts flow. Longer pipes and smaller diameters create more restriction, just as longer wires and smaller gauges increase resistance.",
+    "unit": "Ohm (Ω)",
+    "tags": "DC Fundamentals|Measurement|Troubleshooting"
   },
   {
     "term": "Conductor",
-    "definition": "Materials, typically metals like copper or aluminum, that allow electricity to flow easily because they have many free valence electrons and low resistance [14, 15, 34, 35].",
-    "analogy": "A clear, wide highway for the smooth flow of electrical current [34].",
-    "unit": "DC 101 (Material)",
-    "tags": "fundamentals|materials"
+    "definition": "A material with low resistance that allows easy electron flow due to loosely-bound valence electrons. Copper is the primary conductor in aircraft wiring due to its excellent conductivity and flexibility. Aluminum is used in some applications but requires special termination techniques per AC 43.13-1B to prevent corrosion.",
+    "analogy": "Like a wide-open highway with no traffic - electrons flow freely with minimal opposition. Silver conducts best, but copper offers the best cost-performance balance for aircraft.",
+    "unit": "Material Type",
+    "tags": "DC Fundamentals|Materials|Aircraft Wiring"
   },
   {
     "term": "Insulator",
-    "definition": "Materials, such as rubber or plastic, that block or highly resist the flow of electricity, used in avionics for wire jackets and safety barriers [14, 34, 36].",
-    "analogy": "A physical barrier or safety fence confining the electrical current to its intended path [34, 37].",
-    "unit": "DC 101 (Material)",
-    "tags": "fundamentals|materials"
+    "definition": "A material with extremely high resistance that prevents electron flow, used to contain current in its intended path. Aircraft wire insulation types (Teflon, Kapton, silicone) are selected based on temperature rating, flexibility, and chemical resistance per MIL-W-22759 specifications.",
+    "analogy": "Like a dam or pipe wall that contains water flow. Without insulation, current would take unintended paths causing shorts and fires.",
+    "unit": "Material Type",
+    "tags": "DC Fundamentals|Materials|Safety"
   },
   {
     "term": "Semiconductor",
-    "definition": "Materials, like silicon, with electrical properties between conductors and insulators, used in modern solid-state electronics like transistors and diodes where conductivity can be controlled [14, 34, 37, 38].",
-    "analogy": "The basis of all modern electronic components that can act as a controlled switch [34].",
-    "unit": "DC 101 (Material)",
-    "tags": "fundamentals|materials|devices"
+    "definition": "A material with conductivity between conductors and insulators, whose resistance can be controlled. Silicon-based semiconductors form the basis of aircraft solid-state electronics including voltage regulators, transistors, and integrated circuits in avionics.",
+    "analogy": "Like a valve that can be adjusted from fully open to fully closed. Semiconductors act as electronic switches and amplifiers that can be precisely controlled.",
+    "unit": "Material Type",
+    "tags": "DC Fundamentals|Materials|Avionics"
   },
   {
     "term": "Electron",
-    "definition": "Tiny negatively charged particles orbiting the atom's nucleus [39, 40]. The directed movement of valence electrons from atom to atom creates electrical current [41, 42].",
-    "analogy": "The moving charge carriers that make up electricity [41].",
-    "unit": "DC 101 (Physics)",
-    "tags": "atomic_theory"
+    "definition": "A negatively charged subatomic particle that orbits the nucleus of an atom. Electrical current is the directed flow of free electrons through a conductor. In metals, valence electrons in the outer shell can move freely between atoms.",
+    "analogy": "Think of electrons as tiny ball bearings that can roll from atom to atom when pushed by voltage. They carry the electrical energy through the wire.",
+    "unit": "Atomic Theory",
+    "tags": "DC Fundamentals|Atomic Theory|Physics"
   },
   {
     "term": "Proton",
-    "definition": "Positively charged particle located within the nucleus of an atom [39, 40]. Protons contribute to the mass and stability of the atom [42].",
-    "analogy": "A fundamental positive charge at the core of matter [39].",
-    "unit": "DC 101 (Physics)",
-    "tags": "atomic_theory"
+    "definition": "A positively charged particle in the nucleus of an atom. Protons determine the element type and create the positive charge that attracts electrons. In a neutral atom, the number of protons equals the number of electrons.",
+    "analogy": "Protons are like anchors in the atom's core - they stay put while electrons orbit around them. Their positive charge creates the 'pull' that keeps electrons nearby.",
+    "unit": "Atomic Theory",
+    "tags": "DC Fundamentals|Atomic Theory|Physics"
+  },
+  {
+    "term": "Valence Electron",
+    "definition": "An electron in the outermost shell of an atom that can participate in bonding or conduct electricity. Conductors like copper have one loosely-held valence electron that can easily move to adjacent atoms, enabling current flow.",
+    "analogy": "Like a person on the edge of a crowd who can easily move to another group. These outer electrons are the ones that actually flow as electrical current.",
+    "unit": "Atomic Theory",
+    "tags": "DC Fundamentals|Atomic Theory|Conductivity"
+  },
+  {
+    "term": "Conventional vs. Electron Flow",
+    "definition": "Two ways to describe current direction. Conventional flow (positive to negative) is used in most aircraft schematics and circuit analysis. Electron flow (negative to positive) describes actual electron movement. Both yield correct calculations; consistency is key.",
+    "analogy": "Like describing traffic flow from downtown to suburbs (conventional) versus tracking individual cars moving the opposite way (electron). The math works either way if you're consistent.",
+    "unit": "Circuit Theory",
+    "tags": "DC Fundamentals|Circuit Analysis|Schematics"
+  },
+  {
+    "term": "Ohm's Law (V = I × R)",
+    "definition": "The fundamental relationship stating Voltage equals Current times Resistance. This formula is the foundation of all electrical troubleshooting. Example: If a 28V aircraft circuit has 4Ω resistance, current = 28V ÷ 4Ω = 7A.",
+    "analogy": "The 'golden rule' of electrical systems. If you know any two values, you can always calculate the third. Master this and you can diagnose most electrical problems.",
+    "unit": "Formula",
+    "tags": "Ohm's Law|Troubleshooting|Calculations"
+  },
+  {
+    "term": "Ohm's Law Triangle",
+    "definition": "A visual memory aid with V at the top, I and R at the bottom. Cover the unknown quantity to reveal the formula: cover V to see I×R, cover I to see V/R, cover R to see V/I. Essential tool for rapid troubleshooting calculations.",
+    "analogy": "Like a cheat sheet you can visualize in your head. Cover what you want to find, and the remaining letters show you the formula to use.",
+    "unit": "Memory Tool",
+    "tags": "Ohm's Law|Study Aid|Calculations"
+  },
+  {
+    "term": "Current Formula (I = V ÷ R)",
+    "definition": "Calculates current when voltage and resistance are known. Used to determine circuit load for wire sizing and circuit breaker selection. Example: A 28V landing light with 2Ω filament draws 28V ÷ 2Ω = 14A, requiring appropriate wire gauge.",
+    "analogy": "If you increase pressure (voltage) or decrease restriction (resistance), more water (current) flows. Double the voltage, double the current.",
+    "unit": "Formula",
+    "tags": "Ohm's Law|Wire Sizing|Circuit Protection"
+  },
+  {
+    "term": "Resistance Formula (R = V ÷ I)",
+    "definition": "Calculates resistance when voltage and current are known. Used in troubleshooting to identify high-resistance faults. Example: If a 28V circuit draws only 2A instead of expected 4A, actual resistance is 28V ÷ 2A = 14Ω (should be 7Ω).",
+    "analogy": "By measuring how much flow you get for a given pressure, you can calculate how much restriction exists - useful for finding corroded connections.",
+    "unit": "Formula",
+    "tags": "Ohm's Law|Troubleshooting|Fault Diagnosis"
+  },
+  {
+    "term": "Electrical Power (P = V × I)",
+    "definition": "The rate of energy consumption or work performed, measured in Watts. Critical for calculating aircraft electrical loads. Example: A 28V system with 100A alternator capacity can supply 28V × 100A = 2,800 Watts maximum.",
+    "analogy": "Like measuring work output - both pressure and flow matter. A fire hose (high pressure + high flow) does more work than a garden hose.",
+    "unit": "Watt (W)",
+    "tags": "Power|Load Calculations|System Capacity"
+  },
+  {
+    "term": "Power Formula (P = I² × R)",
+    "definition": "Calculates power when current and resistance are known. Shows that power increases with the square of current - doubling current quadruples heat generation. Critical for understanding wire heating and selecting appropriate gauge.",
+    "analogy": "Double the current, quadruple the heat! This explains why undersized wires get dangerously hot under load and why wire gauge selection is critical.",
+    "unit": "Formula",
+    "tags": "Power|Wire Sizing|Safety"
+  },
+  {
+    "term": "Power Formula (P = V² ÷ R)",
+    "definition": "Calculates power when voltage and resistance are known. Useful for determining power consumption of resistive loads like heaters and lights. Example: A 28V pitot heat element with 4Ω resistance consumes (28)² ÷ 4 = 196 Watts.",
+    "analogy": "When you know the pressure (voltage) and restriction (resistance), you can calculate the work being done without measuring flow directly.",
+    "unit": "Formula",
+    "tags": "Power|Load Calculations|Heater Circuits"
+  },
+  {
+    "term": "Kilowatt (kW)",
+    "definition": "One thousand watts (1,000W). Used for expressing larger power values. Aircraft electrical systems typically range from 2-3 kW (small single-engine) to 150+ kW (large transport aircraft). Generator capacity is often rated in kVA (kilovolt-amperes).",
+    "analogy": "Like measuring distance in kilometers instead of meters when dealing with larger values. A 90 kW generator is easier to express than 90,000 W.",
+    "unit": "Unit of Power",
+    "tags": "Power|Units|System Capacity"
+  },
+  {
+    "term": "Watt-Hour (Wh)",
+    "definition": "A unit of energy equal to one watt consumed for one hour. Aircraft battery capacity is measured in ampere-hours (Ah), which can be converted: Wh = Ah × V. A 24V, 40Ah battery stores 24V × 40Ah = 960 Wh of energy.",
+    "analogy": "If watts are like water flow rate (gallons per minute), watt-hours are like total water used (total gallons). It measures accumulated energy over time.",
+    "unit": "Unit of Energy",
+    "tags": "Power|Battery Capacity|Energy Storage"
+  },
+  {
+    "term": "Power Factor",
+    "definition": "The ratio of real power (Watts) to apparent power (VA) in AC circuits, expressed as a decimal or percentage. In aircraft AC systems, reactive loads like motors have power factors less than 1.0, meaning they draw more current than a purely resistive load.",
+    "analogy": "Like the efficiency of your effort - a power factor of 0.8 means only 80% of the current is doing useful work; the rest oscillates back and forth.",
+    "unit": "AC Power Concept",
+    "tags": "Power|AC Systems|Generator Loading"
   },
   {
     "term": "Series Circuit",
-    "definition": "A configuration where components are connected end-to-end in a single, unbroken path [2, 43-46]. The same current flows through all components [43, 44, 46-48].",
-    "analogy": "A single chain of components; one failure stops the entire circuit [43, 46, 49].",
-    "unit": "DC 103 (Circuit Type)",
-    "tags": "circuit_type"
+    "definition": "A circuit with only one path for current flow, where all components are connected end-to-end. Current is the same through all components, but voltage divides across them. If any component fails open, the entire circuit stops - like old Christmas tree lights.",
+    "analogy": "Like a single-lane road - all traffic must pass through every point. One roadblock stops everything. Current is constant; voltage is divided.",
+    "unit": "Circuit Type",
+    "tags": "Circuit Types|Series|Current Flow"
   },
   {
     "term": "Parallel Circuit",
-    "definition": "A configuration where components are connected across common voltage points, offering multiple independent current paths [2, 50-53]. The voltage is the same across all branches [53-56].",
-    "analogy": "Modern household wiring or aircraft distribution where turning off one device doesn't affect others [54, 57, 58].",
-    "unit": "DC 103 (Circuit Type)",
-    "tags": "circuit_type"
+    "definition": "A circuit with multiple paths for current flow, where components are connected across common points. Voltage is the same across all branches, but current divides. Aircraft systems use parallel distribution so one failed component doesn't disable others.",
+    "analogy": "Like a multi-lane highway - traffic can take different routes. One closed lane doesn't stop all traffic. Voltage is constant; current is divided.",
+    "unit": "Circuit Type",
+    "tags": "Circuit Types|Parallel|Aircraft Systems"
   },
   {
-    "term": "Complex Circuit",
-    "definition": "A combination of both series and parallel elements, common in avionics installations where safety and independent operation are required [2, 53-55].",
-    "analogy": "Wiring the power wire on multiple components in parallel, which then runs in series to a circuit breaker [54].",
-    "unit": "DC 103 (Circuit Type)",
-    "tags": "circuit_type"
+    "term": "Series-Parallel Circuit",
+    "definition": "A combination circuit containing both series and parallel elements. Most aircraft electrical systems are series-parallel: loads are parallel to each other (independent operation) but in series with switches and circuit breakers (control and protection).",
+    "analogy": "Like a highway system with both single-lane and multi-lane sections. Analyze by simplifying parallel sections first, then treating them as series elements.",
+    "unit": "Circuit Type",
+    "tags": "Circuit Types|Complex Circuits|Analysis"
   },
   {
     "term": "Kirchhoff's Voltage Law (KVL)",
-    "definition": "States that the sum of all voltage drops around any closed loop in a circuit must equal the total supply voltage (or sum to zero) [2, 43, 59-61]. Essential for ensuring components receive correct voltage [62].",
-    "analogy": "The source voltage must be entirely consumed by the components in the loop [63].",
-    "unit": "DC 103 (Law)",
-    "tags": "law|series|troubleshooting"
+    "definition": "The sum of all voltage drops around any closed loop equals the source voltage (or sums to zero). In a 28V aircraft circuit, if a light drops 25V, the remaining 3V must drop across wiring resistance and connections.",
+    "analogy": "Energy conservation - you get out what you put in. If you start with 28V, you must 'spend' exactly 28V going around the complete loop back to the start.",
+    "unit": "Circuit Law",
+    "tags": "Circuit Laws|Voltage|Troubleshooting"
   },
   {
     "term": "Kirchhoff's Current Law (KCL)",
-    "definition": "States that the total current entering a junction must equal the total current leaving the junction [2, 54, 64-66]. This ensures current is properly distributed across all parallel branches [67].",
-    "analogy": "A rule ensuring no current is lost or created at a junction point where wires meet [67].",
-    "unit": "DC 103 (Law)",
-    "tags": "law|parallel|troubleshooting"
+    "definition": "The total current entering a junction equals the total current leaving. In a parallel circuit with a 10A supply feeding three branches, if two branches draw 3A and 4A, the third must draw 3A (10A - 3A - 4A = 3A).",
+    "analogy": "Charge conservation - electrons don't appear or disappear. Like water at a pipe junction: what flows in must flow out through the various branches.",
+    "unit": "Circuit Law",
+    "tags": "Circuit Laws|Current|Junction Analysis"
   },
   {
-    "term": "Series Resistance Formula",
-    "definition": "Total resistance in a series circuit is the sum of all individual resistances: R_total = R₁ + R₂ + R₃ + ... [43, 49, 51, 68]. Adding components increases the total resistance [49, 68].",
-    "analogy": "Total friction is the sum of every rough spot the current encounters in its single path [68].",
-    "unit": "DC 103 (Formula)",
-    "tags": "formula|series"
+    "term": "Total Series Resistance",
+    "definition": "In series, total resistance is the sum of individual resistances: R_Total = R₁ + R₂ + R₃... Adding series resistors always increases total resistance. Example: Three 4Ω resistors in series = 12Ω total.",
+    "analogy": "Like adding more obstacles in a single-lane road - each one adds to the total restriction. The current must fight through all of them in sequence.",
+    "unit": "Formula",
+    "tags": "Series Circuits|Resistance|Calculations"
   },
   {
-    "term": "Parallel Resistance Formula",
-    "definition": "Total resistance is the reciprocal of the sum of the individual reciprocals: 1/R_total = 1/R₁ + 1/R₂ + ... [54, 55, 69, 70]. The total resistance is always less than the smallest individual resistor [54, 69, 71].",
-    "analogy": "Adding multiple paths makes it easier for the current to flow, reducing the overall resistance [69].",
-    "unit": "DC 103 (Formula)",
-    "tags": "formula|parallel"
-  },
-  {
-    "term": "Open Circuit",
-    "definition": "A fault caused by a break or disconnection in the current path, resulting in infinite resistance (O.L.) and zero current flow (0 Amps) [2, 72-74].",
-    "analogy": "A dammed river or a broken wire; the current stops completely [72, 75].",
-    "unit": "DC 103 (Fault)",
-    "tags": "fault|troubleshooting"
-  },
-  {
-    "term": "Short Circuit",
-    "definition": "A dangerous fault where current takes an unintended low-resistance path, causing excessive current flow that can trip circuit protection or cause fires [2, 73, 76, 77].",
-    "analogy": "Electrons taking the least resistive path, such as through a carelessly dropped metal wrench across battery terminals [76].",
-    "unit": "DC 103 (Fault)",
-    "tags": "fault|safety"
+    "term": "Total Parallel Resistance",
+    "definition": "In parallel, reciprocals add: 1/R_Total = 1/R₁ + 1/R₂... The result is always less than the smallest individual resistance. For two equal resistors: R_Total = R/2. Example: Two 10Ω resistors in parallel = 5Ω.",
+    "analogy": "Adding lanes to a highway reduces congestion. More paths mean less overall restriction. Total parallel resistance is always less than the smallest branch.",
+    "unit": "Formula",
+    "tags": "Parallel Circuits|Resistance|Calculations"
   },
   {
     "term": "Voltage Drop",
-    "definition": "The reduction in voltage across a component in a circuit as energy is consumed, calculated using Ohm's Law (V = I $\\times$ R) [2, 47, 63]. High-resistance connections (corrosion) cause unwanted voltage drops [28, 78].",
-    "analogy": "The amount of pressure lost as water passes through a small pipe or filter [6, 62].",
-    "unit": "DC 103 (Concept)",
-    "tags": "troubleshooting"
+    "definition": "The reduction in voltage across a component as current flows through it, calculated by V = I × R. Excessive voltage drops in aircraft wiring indicate high-resistance faults (corrosion, loose terminals). Maximum allowable drop is typically 1V for continuous loads per AC 43.13.",
+    "analogy": "Like pressure loss in a long pipe - some energy is used up moving through resistance. A corroded connector is like a partial blockage that 'steals' voltage.",
+    "unit": "Troubleshooting Concept",
+    "tags": "Troubleshooting|Voltage|Connections"
   },
   {
-    "term": "Multimeter",
-    "definition": "A handheld test instrument essential for avionics technicians used to measure fundamental electrical quantities: voltage, current, and resistance [2, 59, 79].",
-    "analogy": "The primary diagnostic tool, allowing technicians to interpret electrical system health [59, 80].",
-    "unit": "DC 103 (Tool)",
-    "tags": "tool|measurement"
+    "term": "Open Circuit",
+    "definition": "A break in the current path causing infinite resistance and zero current flow. Causes include broken wires, blown fuses, failed switches, or corroded connections. Multimeter shows 0V across load and OL (overload) on resistance.",
+    "analogy": "Like a broken pipe - no matter how much pressure you apply, no water flows. The path is completely blocked, so the circuit is 'dead.'",
+    "unit": "Circuit Fault",
+    "tags": "Troubleshooting|Faults|Open Circuit"
   },
   {
-    "term": "Measuring Voltage (Procedure)",
-    "definition": "Voltage is measured by connecting the multimeter probes *across* (in parallel with) the component or circuit being tested [2, 6, 7, 51]. This must be done while the circuit is powered ON [81].",
-    "analogy": "Measuring the pressure difference between the inlet and outlet of a device [7].",
-    "unit": "DC 103 (Procedure)",
-    "tags": "multimeter|procedure"
+    "term": "Short Circuit",
+    "definition": "An unintended low-resistance path that bypasses the normal load, causing excessive current flow. Results in blown fuses/tripped breakers, potential fire hazard, and damaged components. Caused by damaged insulation, pinched wires, or conductive contamination.",
+    "analogy": "Like water bypassing the water wheel and taking a shortcut - high flow, but no useful work done. The excessive flow can cause damage downstream.",
+    "unit": "Circuit Fault",
+    "tags": "Troubleshooting|Faults|Safety"
   },
   {
-    "term": "Measuring Current (Procedure)",
-    "definition": "Current is measured by inserting the multimeter *into* (in series with) the circuit, physically breaking the current path so the flow runs through the meter [2, 13, 51, 82, 83]. This must be done carefully to avoid blowing fuses [2, 84].",
-    "analogy": "Cutting a pipe and routing the entire water flow through a flow meter [83, 84].",
-    "unit": "DC 103 (Procedure)",
-    "tags": "multimeter|procedure"
+    "term": "Digital Multimeter (DMM)",
+    "definition": "The primary diagnostic instrument for aircraft electrical troubleshooting, capable of measuring voltage, current, resistance, and often continuity, frequency, and capacitance. Select appropriate function AND range before connecting to circuit.",
+    "analogy": "The 'stethoscope' of electrical troubleshooting - it lets you listen to what the circuit is telling you. An essential tool for every aircraft technician.",
+    "unit": "Test Equipment",
+    "tags": "Test Equipment|Multimeter|Troubleshooting"
   },
   {
-    "term": "Measuring Resistance (Procedure)",
-    "definition": "Resistance is measured by connecting the multimeter probes across the component, but the circuit power must be completely OFF to prevent damage to the meter and ensure accurate results [17, 51, 85].",
-    "analogy": "Checking the impedance of a wire or component when it is completely isolated [85].",
-    "unit": "DC 103 (Procedure)",
-    "tags": "multimeter|procedure"
+    "term": "Measuring Voltage (Parallel Connection)",
+    "definition": "Connect multimeter probes ACROSS (in parallel with) the component or between two points. Circuit must be powered ON. Set meter to appropriate DC or AC voltage range. Measures the electrical pressure difference between two points.",
+    "analogy": "Like measuring water pressure by connecting a gauge across a component. You're measuring the 'pressure drop' from one side to the other.",
+    "unit": "Measurement Procedure",
+    "tags": "Multimeter|Voltage|Procedure"
+  },
+  {
+    "term": "Measuring Current (Series Connection)",
+    "definition": "Break the circuit and insert multimeter IN SERIES so all current flows through the meter. Set meter to appropriate current range BEFORE connecting. Start with highest range to prevent fuse damage. Circuit must be powered ON.",
+    "analogy": "Like installing a flow meter in a pipe - you must cut the pipe and route all water through the meter. Incorrect connection can blow the meter's internal fuse.",
+    "unit": "Measurement Procedure",
+    "tags": "Multimeter|Current|Procedure"
+  },
+  {
+    "term": "Measuring Resistance (Power OFF)",
+    "definition": "Connect probes across the component with circuit power completely OFF. The meter supplies its own small test current. Powered circuits give false readings and can damage the meter. OL (overload) indicates open circuit or out-of-range.",
+    "analogy": "Like measuring pipe diameter when no water is flowing. The meter sends its own tiny test flow to measure resistance. Outside current interferes with the measurement.",
+    "unit": "Measurement Procedure",
+    "tags": "Multimeter|Resistance|Procedure"
+  },
+  {
+    "term": "Continuity Test",
+    "definition": "A quick check for a complete current path, typically indicated by an audible beep. Used to verify wire integrity, switch operation, and fuse condition. Power must be OFF. A reading of less than 1Ω with beep indicates good continuity.",
+    "analogy": "Like checking if a pipe is blocked by listening for air to flow through. The beep tells you instantly if there's a complete path from probe to probe.",
+    "unit": "Test Procedure",
+    "tags": "Multimeter|Continuity|Quick Checks"
   },
   {
     "term": "Electrostatic Discharge (ESD)",
-    "definition": "The rapid transfer of static electrical charge built up on an object [2, 86]. This poses a serious hazard as it can damage sensitive avionics components like microprocessors [2, 76, 87].",
-    "analogy": "The invisible static shock that can 'fry' delicate circuits [88].",
-    "unit": "DC 101 (Safety)",
-    "tags": "safety|maintenance"
+    "definition": "The sudden transfer of static electricity between objects at different potentials. Voltages as low as 30V can damage sensitive avionics components, though humans don't feel static discharge below about 3,000V. ESD damage may be latent (delayed failure).",
+    "analogy": "The 'invisible killer' of electronics. You can destroy a $5,000 avionics component with a shock you can't even feel. Prevention is critical.",
+    "unit": "Safety Hazard",
+    "tags": "Safety|ESD|Avionics Protection"
   },
   {
-    "term": "ESD Precautions",
-    "definition": "Safety procedures, such as using grounding straps and anti-static mats, designed to safely discharge built-up static electricity before handling sensitive electronics [2, 89].",
-    "analogy": "Grounding oneself to prevent static discharge from destroying microprocessors [89, 90].",
-    "unit": "DC 101 (Safety)",
-    "tags": "safety|maintenance"
+    "term": "ESD Protective Measures",
+    "definition": "Required procedures when handling ESD-sensitive devices: wear grounded wrist strap, use anti-static mat, store components in static-shielding bags, avoid synthetic clothing, and maintain humidity above 40%. Per manufacturer maintenance manuals and AC 43.13.",
+    "analogy": "Like surgical scrubbing procedures - you must follow every step to prevent 'infecting' sensitive components with static discharge.",
+    "unit": "Safety Procedure",
+    "tags": "Safety|ESD|Maintenance Procedures"
+  },
+  {
+    "term": "Electrical Safety Practices",
+    "definition": "Critical safety procedures: de-energize before working on circuits, verify power off with meter, use insulated tools, remove jewelry, follow lockout/tagout procedures, never work alone on high-energy systems, and know location of emergency disconnects.",
+    "analogy": "Aircraft electrical systems can deliver lethal current. These procedures are non-negotiable - they protect both you and the aircraft from damage or destruction.",
+    "unit": "Safety Procedures",
+    "tags": "Safety|Procedures|Personal Protection"
   }
   ];
 
